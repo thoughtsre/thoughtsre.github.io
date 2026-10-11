@@ -289,6 +289,27 @@
     font-size: 13.5px;
   }
   .compare-card h4 { margin-top: 0; color: var(--text); }
+
+  .adr-diagram { overflow-x: auto; margin: 24px 0; }
+  .adr-diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
+  .adr-diagram figcaption { color: var(--text-dim); font-size: 13.5px; margin-top: 8px; }
+  .adr-diagram text { font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12px; fill: var(--text); }
+  .adr-diagram .label { font-size: 10.5px; fill: var(--text-dim); }
+  .adr-diagram .box-title { font-size: 11px; fill: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+  .adr-diagram .state { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+  .adr-diagram .state-done { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; }
+  .adr-diagram .state-done-text { fill: var(--bg); font-weight: 600; }
+  .adr-diagram .state-end { fill: var(--bg-alt); stroke: var(--border); stroke-width: 1.5; }
+  .adr-diagram .state-end-text { fill: var(--text-dim); }
+  .adr-diagram .edge { stroke: var(--text-dim); stroke-width: 1.4; fill: none; }
+  .adr-diagram .arrowhead { fill: var(--text-dim); }
+  .adr-diagram .frame { fill: none; stroke: var(--border); stroke-width: 1.5; }
+  .adr-diagram .frame-dashed { fill: none; stroke: var(--text-dim); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .adr-diagram .docs-line { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .adr-diagram .code-line { stroke: var(--text-dim); stroke-width: 2.5; fill: none; stroke-dasharray: 7 4; }
+  .adr-diagram .gap { fill: var(--accent-bg); }
+  .adr-diagram .marker-line { stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .adr-diagram .band { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1.2; }
 </style>
 </head>
 <body>
@@ -317,7 +338,12 @@
         <li class="sub"><a href="#ideas">ideas/</a></li>
       </ul>
     </li>
-    <li><a href="#adr-format">ADR Template</a></li>
+    <li><a href="#adr-format">ADR Template</a>
+      <ul>
+        <li class="sub"><a href="#adr-lifecycle">Lifecycle</a></li>
+        <li class="sub"><a href="#adr-template">Template</a></li>
+      </ul>
+    </li>
     <li><a href="#claude-md">Writing a CLAUDE.md</a>
       <ul>
         <li class="sub"><a href="#claude-md-sections">Section-by-Section</a></li>
@@ -371,9 +397,9 @@
       <div class="card">
         <h3>Separate the "why" from the "how"</h3>
         <p class="purpose">
-          Decisions (why we chose X) and architecture (how X currently works) rot at different
+          Decisions (why we chose X) and architecture (how X is designed to work) rot at different
           rates. A decision record is a permanent, dated snapshot of reasoning at a point in time.
-          An architecture doc must track the live system. Mixing them means one of the two goes
+          An architecture doc must track the intended system. Mixing them means one of the two goes
           stale silently.
         </p>
       </div>
@@ -396,11 +422,12 @@
         </p>
       </div>
       <div class="card">
-        <h3>Every doc is either "current" or explicitly dated</h3>
+        <h3>Docs lead, code follows</h3>
         <p class="purpose">
-          Architecture docs describe the system <em>as it is now</em> and get edited in place.
-          Decision records are dated and immutable once accepted — superseding a decision means
-          writing a new ADR that supersedes the old one, not silently editing the old one away.
+          Docs describe the intended system. Code is the actual system. Docs may be ahead of the
+          code, so an assistant doing the implementation can read the latest design. ADR status
+          shows how far the code has caught up. Accepted ADRs are immutable apart from their
+          status metadata.
         </p>
       </div>
     </div>
@@ -413,14 +440,14 @@
     <div class="tree"><span class="dir">docs/</span>
 ├── <span class="dir">philosophy/</span>        <span class="comment"># optional — the worldview/principles behind the design (small teams often skip this)</span>
 │   └── core.md
-├── <span class="dir">architecture/</span>      <span class="comment"># how the system currently works — living documents, edited in place</span>
+├── <span class="dir">architecture/</span>      <span class="comment"># how the system is designed to work — living documents, may lead the code</span>
 │   ├── system-overview.md
 │   ├── key-concepts.md
 │   ├── tech-stack.md
 │   └── ...
 ├── <span class="dir">design/</span>            <span class="comment"># feature designs, user-facing flows, UX patterns</span>
 │   └── ...
-├── <span class="dir">decisions/</span>         <span class="comment"># ADRs — numbered, dated, immutable once accepted</span>
+├── <span class="dir">decisions/</span>         <span class="comment"># ADRs — numbered, status-tracked, immutable once accepted</span>
 │   ├── 001-title-in-kebab-case.md
 │   ├── 002-title-in-kebab-case.md
 │   └── ...
@@ -460,7 +487,7 @@
 
     <div class="card" id="architecture">
       <h3><span class="path">docs/architecture/</span></h3>
-      <p class="purpose">How the system is put together <em>right now</em>. These are living documents — edited in place as the system evolves, not dated snapshots. This is usually the largest and most-read folder.</p>
+      <p class="purpose">How the system is <em>designed to work</em>. These are living documents — edited in place as the design evolves, not dated snapshots. They may describe behaviour that isn't built yet, and the linked ADR's status says whether it is. This is usually the largest and most-read folder.</p>
       <div class="contains-label">Typical documents</div>
       <ul>
         <li><strong>system-overview</strong> — a top-level diagram (component or sequence) and a walkthrough of how a request/event flows through the system.</li>
@@ -497,9 +524,10 @@
       </ul>
       <div class="contains-label">Rules</div>
       <ul>
-        <li>Numbered sequentially, never renumbered or reused.</li>
-        <li>Immutable once <strong>Accepted</strong> — a changed decision gets a <em>new</em> ADR that supersedes the old one (update the old file's status, don't rewrite its content).</li>
-        <li>Don't mark an ADR <strong>Accepted</strong> while genuine open questions remain — use <strong>Proposed</strong> until they're resolved, even if the open questions look like "implementation details." A reader shouldn't have to guess whether "Accepted" means "fully settled" or "settled except for the parts we haven't figured out."</li>
+        <li>Numbered sequentially, never renumbered or reused. Rejected and Withdrawn ADRs keep their numbers.</li>
+        <li>Immutable once merged. After merge, only the <strong>Status</strong>, <strong>Status history</strong> and <strong>Implementation</strong> fields change. A changed decision gets a <em>new</em> ADR that supersedes the old one.</li>
+        <li><strong>Proposed</strong> never reaches main. Don't merge an ADR while genuine open questions remain, even if they look like "implementation details." Keep the PR open until they're resolved.</li>
+        <li>A bug about an ADR's content can only be filed against an <strong>Implemented</strong> ADR. See the <a href="#adr-lifecycle">ADR lifecycle</a>.</li>
       </ul>
     </div>
 
@@ -523,6 +551,7 @@
         <li><strong>overview</strong> — the end-to-end process from idea to merged code: stages, gates, who/what is responsible at each stage.</li>
         <li>Any process automation you rely on (e.g., a scripted delivery pipeline, an autonomous or semi-autonomous agent workflow) — documented as a spec, including its failure modes and escalation paths.</li>
         <li>Operational runbooks tied to the delivery process (branching conventions, environment promotion, backup/restore procedures).</li>
+        <li>Bug triage rules. ADR status decides when a bug about designed behaviour can be filed — see the <a href="#adr-lifecycle">ADR lifecycle</a>.</li>
       </ul>
       <div class="contains-label">Does not contain</div>
       <ul><li>Generic "how to run the app locally" instructions — put those in <code>setup/</code> instead; keep this folder about <em>process</em>, not environment bootstrap.</li></ul>
@@ -556,11 +585,129 @@
 
   <section id="adr-format">
     <h2>ADR Template</h2>
+
+    <h3 id="adr-lifecycle">Lifecycle</h3>
+    <p>
+      An ADR's status tracks two things: whether the decision was approved, and whether the code
+      has caught up with it. The ADR and its doc changes go into one PR. Approving that PR is the
+      acceptance. Implementing PRs follow, and the ADR becomes Implemented when the last one merges.
+    </p>
+
+    <figure class="adr-diagram">
+      <svg viewBox="0 0 800 290" role="img" aria-labelledby="adr-states-title">
+        <title id="adr-states-title">ADR state machine. Proposed lives on the PR branch. Merging moves it to Accepted on main, and the last implementing PR moves it to Implemented. Proposed can also merge as Rejected. Accepted can become Withdrawn. Accepted and Implemented can become Superseded.</title>
+        <defs>
+          <marker id="adr-arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+          </marker>
+        </defs>
+
+        <rect class="frame-dashed" x="10" y="30" width="160" height="130" rx="10"/>
+        <text class="box-title" x="22" y="52">PR branch</text>
+        <rect class="frame" x="200" y="30" width="590" height="250" rx="10"/>
+        <text class="box-title" x="212" y="52">main</text>
+
+        <rect class="state" x="35" y="80" width="110" height="40" rx="8"/>
+        <text x="90" y="104" text-anchor="middle">Proposed</text>
+        <rect class="state" x="330" y="80" width="120" height="40" rx="8"/>
+        <text x="390" y="104" text-anchor="middle">Accepted</text>
+        <rect class="state-done" x="600" y="80" width="150" height="40" rx="8"/>
+        <text class="state-done-text" x="675" y="104" text-anchor="middle">Implemented</text>
+
+        <rect class="state-end" x="210" y="220" width="100" height="40" rx="8"/>
+        <text class="state-end-text" x="260" y="244" text-anchor="middle">Rejected</text>
+        <rect class="state-end" x="330" y="220" width="120" height="40" rx="8"/>
+        <text class="state-end-text" x="390" y="244" text-anchor="middle">Withdrawn</text>
+        <rect class="state-end" x="540" y="220" width="140" height="40" rx="8"/>
+        <text class="state-end-text" x="610" y="244" text-anchor="middle">Superseded</text>
+
+        <path class="edge" d="M145,100 H328" marker-end="url(#adr-arrow-1)"/>
+        <text class="label" x="265" y="92" text-anchor="middle">merge</text>
+        <path class="edge" d="M450,100 H598" marker-end="url(#adr-arrow-1)"/>
+        <text class="label" x="524" y="92" text-anchor="middle">last impl PR merges</text>
+
+        <path class="edge" d="M90,120 V240 H208" marker-end="url(#adr-arrow-1)"/>
+        <text class="label" x="20" y="262">merged as record,</text>
+        <text class="label" x="20" y="276">no doc changes</text>
+
+        <path class="edge" d="M390,120 V218" marker-end="url(#adr-arrow-1)"/>
+        <text class="label" x="398" y="175">doc-revert PR</text>
+
+        <path class="edge" d="M440,120 L575,218" marker-end="url(#adr-arrow-1)"/>
+        <path class="edge" d="M680,120 L650,218" marker-end="url(#adr-arrow-1)"/>
+        <text class="label" x="587" y="174" text-anchor="middle">new ADR</text>
+      </svg>
+      <figcaption>States and transitions. Implemented is the only state where the code matches the ADR. Rejected, Withdrawn and Superseded are end states.</figcaption>
+    </figure>
+
+    <table>
+      <thead><tr><th>State</th><th>Where it lives</th><th>Docs on main</th><th>Bugs fileable?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Proposed</strong></td><td>PR branch only</td><td>Unchanged. The doc changes sit in the same PR.</td><td>No</td></tr>
+        <tr><td><strong>Accepted</strong></td><td>main. Set in the PR's last commit before merge.</td><td>Describe the new design. Code is behind.</td><td>No. The gap is unfinished work.</td></tr>
+        <tr><td><strong>Implemented</strong></td><td>main. Set when the last implementing PR merges.</td><td>Match the code.</td><td>Yes</td></tr>
+        <tr><td><strong>Rejected</strong></td><td>main, kept as a record</td><td>Unchanged. The ADR merges with no doc changes.</td><td>No</td></tr>
+        <tr><td><strong>Withdrawn</strong></td><td>main, kept as a record</td><td>Reverted by a separate PR that links the ADR.</td><td>No</td></tr>
+        <tr><td><strong>Superseded by ADR-XXX</strong></td><td>main, kept as a record</td><td>Describe the replacement ADR's design.</td><td>Only if it reached Implemented, and only until the replacement is Implemented.</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="adr-diagram">
+      <svg viewBox="0 0 800 300" role="img" aria-labelledby="adr-gap-title">
+        <title id="adr-gap-title">Docs lead, code follows. When the ADR PR merges, docs on main step up to the new design and the status is Accepted. Implementing PR 1 moves the code partway. Implementing PR 2 brings the code level with the docs and the status becomes Implemented. Bugs about ADR content are fileable only after that point.</title>
+        <defs>
+          <marker id="adr-arrow-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+          </marker>
+        </defs>
+
+        <line class="docs-line" x1="40" y1="30" x2="70" y2="30"/>
+        <text x="78" y="34">Docs on main</text>
+        <line class="code-line" x1="200" y1="30" x2="230" y2="30"/>
+        <text x="238" y="34">Code on main</text>
+
+        <polygon class="gap" points="180,86 560,86 560,135 380,135 380,184 180,184"/>
+        <text class="label" x="370" y="114" text-anchor="middle">gap = unfinished work, not a bug</text>
+
+        <line class="marker-line" x1="180" y1="56" x2="180" y2="205"/>
+        <line class="marker-line" x1="380" y1="56" x2="380" y2="205"/>
+        <line class="marker-line" x1="560" y1="56" x2="560" y2="205"/>
+
+        <path class="docs-line" d="M40,176 H180 V86 H780"/>
+        <path class="code-line" d="M40,184 H380 V135 H560 V94 H780"/>
+
+        <path class="edge" d="M40,205 H778" marker-end="url(#adr-arrow-2)"/>
+        <text class="label" x="780" y="222" text-anchor="end">time</text>
+
+        <text x="180" y="224" text-anchor="middle">ADR PR merges</text>
+        <text class="label" x="180" y="239" text-anchor="middle">status: Accepted</text>
+        <text x="380" y="224" text-anchor="middle">Impl PR #1 merges</text>
+        <text class="label" x="380" y="239" text-anchor="middle">status: Accepted</text>
+        <text x="560" y="224" text-anchor="middle">Impl PR #2 merges</text>
+        <text class="label" x="560" y="239" text-anchor="middle">status: Implemented</text>
+
+        <rect class="band" x="560" y="252" width="220" height="40" rx="6"/>
+        <text class="label" x="670" y="268" text-anchor="middle">bugs about ADR content</text>
+        <text class="label" x="670" y="283" text-anchor="middle">fileable from here</text>
+      </svg>
+      <figcaption>Docs move first, when the ADR PR merges. Code follows across one or more implementing PRs. The shaded gap is planned work, not a defect.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <strong>Bug rule:</strong> a bug about an ADR's content can only be filed against an
+      Implemented ADR. Before that, a difference between docs and code is unfinished work. A
+      superseded ADR's behaviour stays fileable until its replacement is Implemented.
+    </div>
+
+    <h3 id="adr-template">Template</h3>
     <p>Use this shape for every file in <code>docs/decisions/</code>:</p>
     <pre><code># ADR-NNN: &lt;short, decision-shaped title&gt;
 
-**Status**: Proposed | Accepted | Superseded by ADR-XXX
-**Date**: YYYY-MM-DD
+**Status**: Proposed | Accepted | Implemented | Rejected | Withdrawn | Superseded by ADR-XXX
+**Status history**:
+- YYYY-MM-DD — Proposed
+- YYYY-MM-DD — Accepted (PR #NN)
+**Implementation**: PR #NN, PR #NN   (filled in as implementing PRs merge)
 
 ## Context
 
@@ -608,7 +755,7 @@ taken on, follow-up work created, anything that becomes easier or harder.</code>
       <thead><tr><th>Section</th><th>Purpose</th></tr></thead>
       <tbody>
         <tr><td><strong>Project Overview</strong></td><td>What the project is, in a couple of sentences, plus its core philosophy/principles as a short bulleted list if the project has strong opinions worth stating up front.</td></tr>
-        <tr><td><strong>Documentation Structure</strong></td><td>A one-line description of what each <code>docs/</code> subfolder contains, plus — critically — a one-line summary <em>per file</em> inside <code>decisions/</code> as the ADR list grows. This is the single most valuable section for an assistant: it turns "go read 15 files" into "here's the two-sentence version, follow the link if you need more."</td></tr>
+        <tr><td><strong>Documentation Structure</strong></td><td>A one-line description of what each <code>docs/</code> subfolder contains, plus — critically — a one-line summary <em>per file</em> inside <code>decisions/</code> as the ADR list grows. Each ADR line starts with its status, e.g. <code>[Accepted]</code>, so the assistant knows whether the code matches yet. This is the single most valuable section for an assistant: it turns "go read 15 files" into "here's the two-sentence version, follow the link if you need more."</td></tr>
         <tr><td><strong>Key Concepts</strong></td><td>The project's core vocabulary defined in one place, each term linked to where it's elaborated in <code>architecture/</code>. Prevents every session from re-deriving terminology from scratch.</td></tr>
         <tr><td><strong>Architecture (summary)</strong></td><td>A short summary of runtime topology, major subsystems, and security posture — each with a link to the full doc. Summarize, don't duplicate.</td></tr>
         <tr><td><strong>Working Directory / Environment Conventions</strong></td><td>Hard operational rules that are easy to violate by default and expensive when violated — e.g., "always run commands from the repo root," "this is a worktree, not a parent checkout." State these as imperative rules, not narrative.</td></tr>
@@ -657,14 +804,14 @@ Guidance for AI coding assistants working in this repository.
 
 Detailed docs live in `docs/`:
 
-- `docs/architecture/` — how the system currently works
+- `docs/architecture/` — how the system is designed to work
   - `system-overview.md` — top-level diagram and walkthrough
   - `key-concepts.md` — core abstractions and vocabulary
   - ...
 - `docs/design/` — feature and UX design
 - `docs/decisions/` — ADRs (one-line summary per file; grows as decisions accrue)
-  - `001-&lt;slug&gt;.md` — &lt;one-line takeaway&gt;
-  - `002-&lt;slug&gt;.md` — &lt;one-line takeaway&gt;
+  - `001-&lt;slug&gt;.md` — [Implemented] &lt;one-line takeaway&gt;
+  - `002-&lt;slug&gt;.md` — [Accepted] &lt;one-line takeaway&gt;
 - `docs/specs/` — technical specifications
 - `docs/dev-process/` — how work is planned, built, and shipped
 - `docs/setup/` — environment bootstrap and runbooks
@@ -739,13 +886,15 @@ Explicitly unresolved areas — update as items move from deferred to designed:
           <li>Update <code>CLAUDE.md</code>'s documentation index in the same PR that adds a new ADR or architecture doc.</li>
           <li>Move an item out of "Deferred Decisions" the moment it's actually designed — don't let the list go stale in the optimistic direction either.</li>
           <li>Write the ADR <em>during</em> the work that makes the decision, not after — the alternatives-considered section degrades fast from memory.</li>
-          <li>Let architecture docs drift toward the code by editing them in the same PR that changes the behavior they describe.</li>
+          <li>Update architecture docs in the ADR's PR, before the code changes. Then fill in the ADR's <strong>Implementation</strong> field and status as implementing PRs merge.</li>
+          <li>Update the status tag in <code>CLAUDE.md</code> whenever an ADR's status changes.</li>
         </ul>
       </div>
       <div class="compare-card">
         <h4>Avoid</h4>
         <ul>
-          <li>Editing an <strong>Accepted</strong> ADR's content after the fact — supersede it with a new one instead.</li>
+          <li>Editing a merged ADR's content after the fact — supersede it with a new one instead. Status, status history and implementation fields are the only exceptions.</li>
+          <li>Filing bugs about an ADR's content before that ADR is <strong>Implemented</strong> — until then, the gap is unfinished work.</li>
           <li>Letting <code>docs/ideas/</code> become a second backlog system — it's a capture point, not a tracker; promote or discard, don't let it accumulate indefinitely.</li>
           <li>Duplicating the same explanation across <code>CLAUDE.md</code> and a <code>docs/</code> file — pick one owner per fact and link to it everywhere else.</li>
           <li>Treating <code>docs/setup/</code> as a place to explain design rationale — keep it purely imperative so it stays skimmable under time pressure.</li>
