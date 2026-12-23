@@ -2,7 +2,7 @@
 
 The source of [thoughtsre.com](https://thoughtsre.com): Binghao Ng's projects, guides and writing.
 
-It is plain HTML and CSS. There is no build step and no JavaScript.
+It is plain HTML and CSS. There is no build step. The only JavaScript is the light and dark switch.
 
 ## Files
 
@@ -14,10 +14,11 @@ It is plain HTML and CSS. There is no build step and no JavaScript.
 | `css/components.css` | Component styles, from the design system |
 | `css/site.css` | Page frame, header and footer, used by every page |
 | `css/guide.css` | Layout and text styles for the guides |
+| `js/theme.js` | The light and dark switch |
 | `favicon.svg`, `og.png` | Tab icon and social card (1200×630) |
 | `CNAME` | Tells GitHub Pages to serve the site at thoughtsre.com |
 
-Pages follow the visitor's light or dark setting. Use the variables in `tokens.css` for every colour, so both themes keep working.
+Pages open in light. Visitors can switch to dark, and the browser remembers it. Use the variables in `tokens.css` for every colour, so both themes keep working.
 
 ## Preview locally
 
@@ -35,7 +36,7 @@ GitHub Pages deploys the `main` branch. Anything merged to `main` goes live.
 
 The look comes from the [thoughtsre design system](https://claude.ai/artifact/QbAqLyAbwYW93t3xAMusn7). To bring in an update:
 
-1. **`tokens.css`:** copy the new values into `css/tokens.css`. Keep the three changes listed at the top of that file.
+1. **`tokens.css`:** copy the new values into `css/tokens.css`. Keep the two changes listed at the top of that file.
 2. **`components/bundle.css`:** replace `css/components.css` with it, then delete the `@import` line. Pages load the fonts with `<link>` instead.
 3. Check all four pages in light and dark, at desktop and phone widths.
 

@@ -1,10 +1,10 @@
 /* thoughtsre design tokens, copied from the design system's tokens.css.
-   Three changes for this site:
+   Two changes for this site:
    1. color-scheme is set, so form controls and scrollbars match the theme.
-   2. Dark values follow the device setting instead of a data-theme attribute.
-   3. .display is smaller on narrow screens. */
+   2. .display is smaller on narrow screens.
+   js/theme.js sets data-theme on <html>. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #f2efe8;
   --paper-raised: #e8e4da;
   --rule: #d9d3c7;
@@ -20,23 +20,22 @@
   --code-comment: #6b655b;
   --focus: var(--accent);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #171614;
-    --paper-raised: #201e1b;
-    --rule: #36332e;
-    --rule-strong: #6f695f;
-    --ink: #ebe6dc;
-    --ink-muted: #a59e92;
-    --on-ink: #171614;
-    --accent: #e38a5c;
-    --on-accent: #171614;
-    --olive: #a7b97c;
-    --ochre: #d3ae5e;
-    --highlight: #4a3b1c;
-    --code-comment: #8d867a;
-    --focus: var(--accent);
-  }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171614;
+  --paper-raised: #201e1b;
+  --rule: #36332e;
+  --rule-strong: #6f695f;
+  --ink: #ebe6dc;
+  --ink-muted: #a59e92;
+  --on-ink: #171614;
+  --accent: #e38a5c;
+  --on-accent: #171614;
+  --olive: #a7b97c;
+  --ochre: #d3ae5e;
+  --highlight: #4a3b1c;
+  --code-comment: #8d867a;
+  --focus: var(--accent);
 }
 :root {
   --space-1: 4px;

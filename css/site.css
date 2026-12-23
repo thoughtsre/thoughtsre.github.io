@@ -16,7 +16,7 @@ body { margin: 0; }
   padding-bottom: var(--space-6);
 }
 .site-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
-.site-nav a {
+.site-nav a, .site-nav button {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 20px;
@@ -24,7 +24,8 @@ body { margin: 0; }
   text-decoration: none;
   transition: color 120ms;
 }
-.site-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.site-nav button { padding: 0; border: 0; background: none; cursor: pointer; }
+.site-nav a:hover, .site-nav button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .site-footer {
   display: flex;
