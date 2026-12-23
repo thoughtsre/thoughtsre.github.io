@@ -34,7 +34,7 @@
 
     main section { padding-top: var(--space-12); }
     main h2 { margin: 0 0 var(--space-6); }
-    #work, #guides, #about, #manifesto { scroll-margin-top: var(--space-4); }
+    #work, #about { scroll-margin-top: var(--space-4); }
 
     .specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
     @media (max-width: 760px) { .specs { grid-template-columns: minmax(0, 1fr); } }
@@ -112,7 +112,7 @@
       </div>
     </section>
 
-    <section id="guides">
+    <section>
       <h2 class="h2">Guides and writing</h2>
       <ul class="tre-entries">
         <li class="tre-entry">
@@ -154,12 +154,12 @@
     </section>
 
     <section id="about" class="about tre-prose">
-      <h2 class="h2" id="manifesto">About</h2>
+      <h2 class="h2">About</h2>
       <p>I've worked in machine learning and data science, and led AI and engineering teams in banking, startups and scientific R&amp;D. My work reflects my broad interests in technology and AI. I have a PhD in Physics from Imperial College London.</p>
       <p class="small">Views and work here are my own and not those of any current or past employer.</p>
     </section>
 
-    <aside class="tre-enquiry" id="contact">
+    <aside class="tre-enquiry">
       <div>
         <span class="tre-kicker">contact</span>
         <p>Questions about any of this? Email me.</p>
@@ -169,7 +169,7 @@
 
   </main>
 
-  <footer class="site-footer frame" id="links">
+  <footer class="site-footer frame">
     <a class="tre-wordmark tre-wordmark--sm" href="/">thoughtsre<span class="tre-cursor" aria-hidden="true"></span></a>
     <nav class="site-nav" aria-label="Elsewhere">
       <a href="https://github.com/thoughtsre">github ↗</a>
