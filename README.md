@@ -1,18 +1,55 @@
 # thoughtsre.github.io
 
-The landing page for [thoughtsre.com](https://thoughtsre.com).
+The source of [thoughtsre.com](https://thoughtsre.com): Binghao Ng's projects, guides and writing.
 
-## Setup
+It is plain HTML and CSS. There is no build step. The only JavaScript is the light and dark switch.
 
-1. Create a repo named `thoughtsre.github.io` under the `thoughtsre` GitHub org
-2. Push all files in this directory to the `main` branch
-3. Add your logo as `logo.png` in the repo root (the transparent PNG with white background)
-4. In the repo settings → Pages → set source to "Deploy from a branch" → `main` / `/ (root)`
-5. Configure DNS (see below)
+## Files
 
-## DNS Configuration
+| Path | What it is |
+|---|---|
+| `index.html` | The homepage |
+| `resources/*.html` | The three guides |
+| `css/tokens.css` | Colours, spacing and type sizes, from the design system |
+| `css/components.css` | Component styles, from the design system |
+| `css/site.css` | Page frame, header and footer, used by every page |
+| `css/guide.css` | Layout and text styles for the guides |
+| `js/theme.js` | The light and dark switch |
+| `favicon.svg` | Tab icon, from the design system |
+| `apple-touch-icon.png` | Phone home-screen icon (180×180), from the design system |
+| `og.png` | Social card (1200×630) |
+| `CNAME` | Tells GitHub Pages to serve the site at thoughtsre.com |
 
-At your domain registrar, add the following DNS records for `thoughtsre.com`:
+Pages open in light. Visitors can switch to dark, and the browser remembers it. Use the variables in `tokens.css` for every colour, so both themes keep working.
+
+## Preview locally
+
+```shell
+python3 -m http.server
+```
+
+Then open <http://localhost:8000>. Opening the files directly won't work, because pages link to `/css/`.
+
+## Publish
+
+GitHub Pages deploys the `main` branch. Anything merged to `main` goes live.
+
+## Copy changes from the design system
+
+The look comes from the [thoughtsre design system](https://claude.ai/artifact/QbAqLyAbwYW93t3xAMusn7). To bring in an update:
+
+1. **`tokens.css`:** copy the new values into `css/tokens.css`. Keep the two changes listed at the top of that file.
+2. **`components/bundle.css`:** replace `css/components.css` with it, then delete the `@import` line. Pages load the fonts with `<link>` instead.
+3. **Icon group:** copy `thoughtsre-favicon-light.svg` to `favicon.svg`. Resize `thoughtsre-icon-light.png` to 180×180 for `apple-touch-icon.png`.
+4. Check all four pages in light and dark, at desktop and phone widths.
+
+The footer uses brand icons from [Simple Icons](https://simpleicons.org). This is an exception to the design system, which writes names out.
+
+Don't edit `css/components.css` for this site alone. Put site styles in `css/site.css` or `css/guide.css`.
+
+## DNS
+
+The domain registrar holds these records for `thoughtsre.com`:
 
 ```
 Type    Name    Value
@@ -22,11 +59,3 @@ A       @       185.199.110.153
 A       @       185.199.111.153
 CNAME   www     thoughtsre.github.io
 ```
-
-After DNS propagates (may take up to 24 hours), enable "Enforce HTTPS" in the repo's Pages settings.
-
-## Files
-
-- `index.html` — the site (single page, no build step)
-- `CNAME` — tells GitHub Pages to serve at thoughtsre.com
-- `logo.png` — your wordmark (you need to add this)

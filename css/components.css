@@ -1,0 +1,274 @@
+/* thoughtsre components. Every value comes from tokens.css. */
+
+/* ---------- base ---------- */
+.tre {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  -webkit-font-smoothing: antialiased;
+}
+.tre :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tre-prose { max-width: var(--measure); }
+.tre-prose p { margin: 0 0 1em; }
+.tre-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+/* ---------- Wordmark ---------- */
+.tre-wordmark {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.tre-wordmark .tre-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  background: var(--accent);
+  transform: translateY(0.12em);
+}
+.tre-wordmark--sm { font-size: 15px; line-height: 20px; }
+.tre-wordmark--lg { font-size: 40px; line-height: 44px; }
+
+/* ---------- Link ---------- */
+.tre-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.tre-link:hover { text-decoration-thickness: 2px; }
+.tre-link--ink { color: var(--ink); text-decoration-color: var(--rule-strong); }
+.tre-link--ink:hover { text-decoration-color: var(--ink); }
+
+/* ---------- Button ---------- */
+.tre-btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: var(--hairline) solid var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+.tre-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tre-btn--quiet { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+.tre-btn--quiet:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
+
+/* ---------- Tag and Status ---------- */
+.tre-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tre-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  padding: 3px var(--space-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+a.tre-tag:hover { color: var(--ink); border-color: var(--ink); }
+.tre-status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+}
+.tre-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-0);
+  background: currentColor;
+}
+.tre-status--live { color: var(--olive); }
+.tre-status--wip { color: var(--ochre); }
+.tre-status--archived { color: var(--ink-muted); }
+.tre-status--archived::before { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+
+/* ---------- EntryRow ---------- */
+.tre-entries { list-style: none; margin: 0; padding: 0; border-top: var(--hairline) solid var(--rule); }
+.tre-entry {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  column-gap: var(--space-8);
+  padding: var(--space-6) 0;
+  border-bottom: var(--hairline) solid var(--rule);
+}
+.tre-entry__side { display: flex; flex-direction: column; gap: 2px; }
+.tre-entry__kind { font-family: var(--font-mono); font-size: 12px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink); }
+.tre-entry__date { font-family: var(--font-mono); font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.tre-entry__title { font-size: 19px; line-height: 26px; font-weight: 600; margin: 0; }
+.tre-entry__title a { color: var(--ink); text-decoration: none; }
+.tre-entry__title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.tre-entry__sub { margin: var(--space-1) 0 var(--space-3); color: var(--ink-muted); font-size: 16px; line-height: 25px; }
+@media (max-width: 560px) {
+  .tre-entry { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .tre-entry__side { flex-direction: row; gap: var(--space-2); }
+}
+
+/* ---------- ProjectSpec ---------- */
+.tre-spec {
+  background: var(--paper-raised);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  max-width: 520px;
+}
+.tre-spec__head {
+  padding: var(--space-4);
+  border-bottom: var(--hairline) solid var(--rule-strong);
+}
+.tre-spec__title { font-size: 19px; line-height: 26px; font-weight: 600; margin: 0; }
+.tre-spec__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); margin-top: var(--space-2); }
+.tre-spec__name { font-family: var(--font-mono); font-size: 13px; line-height: 20px; color: var(--ink-muted); overflow-wrap: anywhere; }
+.tre-spec dl { margin: 0; padding: var(--space-2) var(--space-4) var(--space-3); }
+.tre-spec__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  column-gap: var(--space-4);
+  padding: 6px 0;
+  border-bottom: var(--hairline) solid var(--rule);
+}
+.tre-spec__row:last-child { border-bottom: 0; }
+.tre-spec dt { font-family: var(--font-mono); font-size: 12px; line-height: 20px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-muted); }
+.tre-spec dd { margin: 0; font-family: var(--font-mono); font-size: 13px; line-height: 20px; color: var(--ink); }
+.tre-spec__row--people dd { font-family: var(--font-sans); font-size: 15px; line-height: 22px; }
+.tre-spec dd a { color: var(--accent); }
+
+/* ---------- Enquiry ---------- */
+.tre-enquiry {
+  background: var(--paper-raised);
+  border-top: var(--hairline) solid var(--rule-strong);
+  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-8);
+  row-gap: var(--space-4);
+  max-width: var(--wide);
+}
+.tre-enquiry p { margin: var(--space-1) 0 0; max-width: 56ch; font-size: 16px; line-height: 25px; }
+@media (max-width: 560px) { .tre-enquiry { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Derivation ---------- */
+.tre-deriv {
+  background: var(--paper-raised);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-6);
+  margin: var(--space-6) 0;
+  max-width: var(--wide);
+}
+.tre-deriv__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 200px) 40px;
+  align-items: center;
+  column-gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: var(--hairline) solid var(--rule);
+}
+.tre-deriv__row:last-child { border-bottom: 0; }
+.tre-deriv__row.is-focus { background: var(--highlight); margin: 0 calc(-1 * var(--space-6)); padding-left: var(--space-6); padding-right: var(--space-6); }
+.tre-deriv__why { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.tre-deriv__no { font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); text-align: right; }
+.tre-deriv__row.is-focus .tre-deriv__why,
+.tre-deriv__row.is-focus .tre-deriv__no { color: var(--ink); }
+
+/* ---------- Erratum ---------- */
+.tre-erratum { max-width: var(--measure); }
+.tre-erratum del {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+.tre-erratum ins { color: var(--accent); text-decoration: none; }
+.tre-erratum__note { display: block; margin-top: var(--space-2); font-family: var(--font-mono); font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.tre-erratum__badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  margin-right: var(--space-2);
+}
+
+/* ---------- CodeBlock ---------- */
+.tre-code { background: var(--paper-raised); border-radius: var(--radius-sm); max-width: var(--wide); overflow: hidden; }
+.tre-code__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--hairline) solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.tre-code__head a { color: var(--accent); }
+.tre-code pre { margin: 0; padding: var(--space-4); overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 22px; color: var(--ink); }
+.tre-code .k { color: var(--accent); font-weight: 500; }
+.tre-code .s { color: var(--olive); }
+.tre-code .n { color: var(--ochre); }
+.tre-code .c { color: var(--code-comment); font-style: italic; }
+.tre code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--paper-raised);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Note ---------- */
+.tre-note { max-width: var(--measure); margin: 0 0 1em; }
+.tre-note b { font-weight: 600; }
+
+/* ---------- DoAvoid ---------- */
+.tre-doavoid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-8);
+  max-width: var(--wide);
+  border-top: var(--hairline) solid var(--rule);
+}
+.tre-doavoid h4 { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; margin: var(--space-4) 0 var(--space-2); }
+.tre-doavoid .do h4 { color: var(--olive); }
+.tre-doavoid .avoid h4 { color: var(--accent); }
+.tre-doavoid ul { margin: 0; padding-left: 1.1em; font-size: 16px; line-height: 26px; }
+.tre-doavoid li { margin-bottom: var(--space-1); }
+@media (max-width: 560px) { .tre-doavoid { grid-template-columns: minmax(0, 1fr); } }
