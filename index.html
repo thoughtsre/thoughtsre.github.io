@@ -2,484 +2,191 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>thoughtsre — Where the math meets the code.</title>
-  <meta name="description" content="The technical imprint of Binghao Ng. A blog and open-source collection exploring mathematics, machine learning, and software engineering from first principles.">
-  <meta property="og:title" content="thoughtsre">
-  <meta property="og:description" content="Where the math meets the code. The technical imprint of Binghao Ng.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binghao Ng · thoughtsre</title>
+  <meta name="description" content="I want AI to make a real difference to people's lives. That means starting with the person, then the technology.">
+  <link rel="canonical" href="https://thoughtsre.com/">
+  <meta property="og:title" content="I want AI to make a real difference to people's lives.">
+  <meta property="og:description" content="That means starting with the person, then the technology.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://thoughtsre.com">
+  <meta property="og:url" content="https://thoughtsre.com/">
+  <meta property="og:site_name" content="thoughtsre">
+  <meta property="og:image" content="https://thoughtsre.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I want AI to make a real difference to people's lives. thoughtsre">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/site.css">
   <style>
-    :root {
-      --teal-deep: #3d6b6e;
-      --teal-mid: #5a8f8e;
-      --teal-light: #8fbcb5;
-      --slate: #2e3e4e;
-      --slate-light: #4a5d6e;
-      --ink: #1a1a1a;
-      --paper: #f8f6f2;
-      --paper-warm: #f0ece4;
-      --rule: #d4cfc4;
-    }
+    .hero { padding: var(--space-16) 0 var(--space-12); }
+    .hero h1 { max-width: 24ch; margin: var(--space-4) 0 var(--space-4); }
+    .hero .lede { margin: 0 0 var(--space-8); color: var(--ink-muted); }
+    .intro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-6) var(--space-8); }
+    .intro p { flex: 0 1 var(--measure); margin: 0; }
+    .intro img { width: 144px; height: 144px; object-fit: cover; border-radius: var(--radius-md); }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    main section { padding-top: var(--space-12); }
+    main h2 { margin: 0 0 var(--space-6); }
+    #work, #guides, #about, #manifesto { scroll-margin-top: var(--space-4); }
 
-    html {
-      font-size: 18px;
-      scroll-behavior: smooth;
-    }
+    .specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+    @media (max-width: 760px) { .specs { grid-template-columns: minmax(0, 1fr); } }
 
-    body {
-      font-family: 'Newsreader', Georgia, serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
+    .tre-entry__sub { margin-bottom: 0; }
 
-    /* ---- NAV ---- */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: flex-end;
-      gap: 2rem;
-      background: linear-gradient(var(--paper) 60%, transparent);
-    }
+    .about h3 { margin: var(--space-8) 0 var(--space-3); }
+    .about ul { margin: 0 0 var(--space-8); padding-left: 1.1em; }
+    .about li { margin-bottom: var(--space-2); }
+    .about .small { color: var(--ink-muted); }
 
-    nav a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--slate-light);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    nav a:hover {
-      color: var(--teal-deep);
-    }
-
-    /* ---- RESOURCES DROPDOWN ---- */
-    .dropdown {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .dropdown-toggle {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--slate-light);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: color 0.3s;
-    }
-
-    .dropdown-toggle:hover,
-    .dropdown-toggle:focus {
-      color: var(--teal-deep);
-      outline: none;
-    }
-
-    .dropdown .caret {
-      font-size: 0.6rem;
-      line-height: 1;
-      transition: transform 0.25s ease;
-    }
-
-    .dropdown:hover .caret,
-    .dropdown:focus-within .caret,
-    .dropdown.open .caret {
-      transform: rotate(180deg);
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      min-width: max-content;
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      padding: 0.4rem 0;
-      display: flex;
-      flex-direction: column;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(6px);
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-    }
-
-    .dropdown:hover .dropdown-menu,
-    .dropdown:focus-within .dropdown-menu,
-    .dropdown.open .dropdown-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .dropdown-menu a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--slate-light);
-      text-decoration: none;
-      padding: 0.45rem 1.1rem;
-      white-space: nowrap;
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .dropdown-menu a:hover,
-    .dropdown-menu a:focus {
-      color: var(--teal-deep);
-      background: var(--paper-warm);
-      outline: none;
-    }
-
-    /* ---- SECTIONS ---- */
-    section {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 2rem;
-    }
-
-    /* ---- HERO ---- */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .hero-logo {
-      width: 320px;
-      max-width: 80%;
-      margin-bottom: 2rem;
-    }
-
-    .hero-tagline {
-      font-size: 1.35rem;
-      font-weight: 300;
-      color: var(--slate);
-      letter-spacing: -0.01em;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-tagline em {
-      font-style: italic;
-      color: var(--teal-deep);
-    }
-
-    .hero-desc {
-      font-size: 0.95rem;
-      color: var(--slate-light);
-      max-width: 520px;
-      line-height: 1.8;
-    }
-
-    .scroll-hint {
-      margin-top: 4rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--rule);
-      text-decoration: none;
-      display: inline-block;
-      animation: drift 2.5s ease-in-out infinite;
-    }
-
-    .scroll-hint:hover {
-      color: var(--teal-mid);
-    }
-
-    .read-more {
-      display: inline-block;
-      margin-top: 2rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--rule);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    .read-more:hover {
-      color: var(--teal-mid);
-    }
-
-    @keyframes drift {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
-
-    /* ---- DIVIDER ---- */
-    .divider {
-      width: 48px;
-      height: 1px;
-      background: var(--teal-mid);
-      margin: 5rem 0;
-    }
-
-    /* ---- ABOUT ---- */
-    .about {
-      padding-top: 6rem;
-      padding-bottom: 4rem;
-    }
-
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--teal-mid);
-      margin-bottom: 2rem;
-    }
-
-    .about p {
-      font-size: 1.05rem;
-      color: var(--slate);
-      margin-bottom: 1.5rem;
-      max-width: 560px;
-    }
-
-    /* ---- MANIFESTO ---- */
-    .manifesto {
-      padding-top: 4rem;
-      padding-bottom: 6rem;
-    }
-
-    .manifesto-title {
-      font-size: 1.6rem;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 2.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .manifesto-body p {
-      font-size: 1rem;
-      color: var(--slate);
-      margin-bottom: 1.4rem;
-      max-width: 560px;
-    }
-
-    .manifesto-body p.emphatic {
-      font-size: 1.15rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .manifesto-body p.closing {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--teal-deep);
-      letter-spacing: 0.02em;
-      margin-top: 2.5rem;
-    }
-
-    /* ---- LINKS ---- */
-    .links {
-      padding-top: 2rem;
-      padding-bottom: 8rem;
-      border-top: 1px solid var(--rule);
-    }
-
-    .links-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      margin-top: 2rem;
-    }
-
-    .links-grid a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--slate);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: color 0.3s;
-      letter-spacing: 0.02em;
-    }
-
-    .links-grid a:hover {
-      color: var(--teal-deep);
-    }
-
-    .links-grid a .arrow {
-      font-size: 0.9rem;
-      transition: transform 0.3s;
-    }
-
-    .links-grid a:hover .arrow {
-      transform: translateX(4px);
-    }
-
-    /* ---- FOOTER ---- */
-    footer {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 2rem;
-      border-top: 1px solid var(--rule);
-    }
-
-    footer p {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.62rem;
-      color: var(--rule);
-      letter-spacing: 0.06em;
-    }
-
-    /* ---- FADE IN ---- */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ---- RESPONSIVE ---- */
-    @media (max-width: 520px) {
-      html { font-size: 16px; }
-      nav { padding: 0.8rem 1.2rem; gap: 1.2rem; }
-      section { padding: 0 1.4rem; }
-      .hero-logo { width: 240px; }
-      .hero-tagline { font-size: 1.15rem; }
-    }
+    .tre-enquiry { margin-top: var(--space-16); }
+    @media (max-width: 560px) { .hero { padding-top: var(--space-8); } }
   </style>
 </head>
-<body>
+<body class="tre">
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#manifesto">Manifesto</a>
-    <div class="dropdown">
-      <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">Resources<span class="caret">▾</span></button>
-      <div class="dropdown-menu">
-<a href="resources/coding-loop.html">Coding Loop</a>
-<a href="resources/documentation-structure.html">Documentation Structure</a>
-<a href="resources/communication-style.html">Communication Style</a>
+  <header class="site-header frame">
+    <a class="tre-wordmark" href="/">thoughtsre<span class="tre-cursor" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="https://blog.thoughtsre.com">blog ↗</a>
+      <a href="https://github.com/thoughtsre">github ↗</a>
+    </nav>
+  </header>
+
+  <main class="frame">
+
+    <div class="hero">
+      <span class="tre-kicker">projects · guides · writing</span>
+      <h1 class="display">I want AI to make a real difference to people's lives.</h1>
+      <p class="lede">That means starting with the person, then the technology.</p>
+      <div class="intro">
+        <p>I'm Binghao, a physicist by training. I've spent 10+ years working in technology across banking, startups and research. Now I'm focused on building AI around the people who use it, and I share what I learn along the way.</p>
+        <!-- Photo goes here: <img src="/binghao.jpg" alt="Binghao Ng" width="144" height="144"> -->
+      </div>
+      <div class="actions">
+        <a class="tre-btn" href="#work">see the work</a>
+        <a class="tre-btn tre-btn--quiet" href="https://blog.thoughtsre.com">read the blog ↗</a>
       </div>
     </div>
-    <a href="https://thoughtsre.substack.com" target="_blank" rel="noopener">Blog</a>
-    <a href="https://github.com/thoughtsre" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://bsky.app/profile/thoughtsre.com" target="_blank" rel="noopener">Bluesky</a>
-  </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <img src="logo.png" alt="thoughtsre" class="hero-logo">
-    <p class="hero-tagline">Seriously curious.<br><em>Where the math meets the code.</em></p>
-    <p class="hero-desc">The technical imprint of Binghao — a blog and open-source collection exploring mathematics, machine learning, and software engineering from first principles.</p>
-    <a href="#about" class="scroll-hint">↓ Read more</a>
-  </section>
+    <section id="work">
+      <h2 class="h2">Work</h2>
+      <div class="specs">
 
-  <!-- ABOUT -->
-  <section class="about fade-in" id="about">
-    <p class="section-label">About</p>
-    <p>thoughtsre is a technical blog by Binghao Ng for the seriously curious. Each post is a deep-dive walkthrough at the intersection of mathematics, machine learning, and software engineering — working through the theory, the derivation, and the implementation from first principles, with accompanying open-source code in Python, Scala, or Rust.</p>
-    <p>The blog lives on Substack. The code lives on GitHub. Everything is published in the open.</p>
-    <a href="#manifesto" class="read-more">↓ Read more</a>
-  </section>
+        <article class="tre-spec">
+          <header class="tre-spec__head">
+            <h3 class="tre-spec__title">Let AI write the code while you keep the decisions</h3>
+            <div class="tre-spec__meta"><span class="tre-spec__name">thoughtsre-claudecode-workflow</span></div>
+          </header>
+          <dl>
+            <div class="tre-spec__row tre-spec__row--people"><dt>for</dt><dd>Developers who use Claude Code</dd></div>
+            <div class="tre-spec__row tre-spec__row--people"><dt>helps with</dt><dd>Getting from an idea to merged code without losing track of what changed</dd></div>
+            <div class="tre-spec__row tre-spec__row--people"><dt>you decide</dt><dd>What gets built, and what ships</dd></div>
+            <div class="tre-spec__row"><dt>stack</dt><dd>javascript · claude code</dd></div>
+            <div class="tre-spec__row"><dt>guide</dt><dd><a href="/resources/coding-loop.html">Coding loop&nbsp;→</a></dd></div>
+            <div class="tre-spec__row"><dt>write-up</dt><dd><a href="https://blog.thoughtsre.com/p/i-surrendered-coding-to-ai-heres">I surrendered coding to AI&nbsp;↗</a></dd></div>
+            <div class="tre-spec__row"><dt>code</dt><dd><a href="https://github.com/thoughtsre/thoughtsre-claudecode-workflow">github.com/thoughtsre&nbsp;↗</a></dd></div>
+          </dl>
+        </article>
 
-  <section><div class="divider"></div></section>
+        <article class="tre-spec">
+          <header class="tre-spec__head">
+            <h3 class="tre-spec__title">Understand embedding compression by building it</h3>
+            <div class="tre-spec__meta"><span class="tre-spec__name">turboquant-rag</span></div>
+          </header>
+          <dl>
+            <div class="tre-spec__row tre-spec__row--people"><dt>for</dt><dd>Engineers who want to know how it works, not just use it</dd></div>
+            <div class="tre-spec__row tre-spec__row--people"><dt>helps with</dt><dd>Following Google's TurboQuant algorithm step by step, then using it to search documents</dd></div>
+            <div class="tre-spec__row"><dt>stack</dt><dd>python · jupyter</dd></div>
+            <div class="tre-spec__row"><dt>write-up</dt><dd><a href="https://blog.thoughtsre.com/p/turboquant-for-document-retrieval">TurboQuant for document retrieval&nbsp;↗</a></dd></div>
+            <div class="tre-spec__row"><dt>code</dt><dd><a href="https://github.com/thoughtsre/turboquant-rag">github.com/thoughtsre&nbsp;↗</a></dd></div>
+          </dl>
+        </article>
 
-  <!-- MANIFESTO -->
-  <section class="manifesto fade-in" id="manifesto">
-    <p class="section-label">Manifesto</p>
-    <h2 class="manifesto-title">The thoughtsre Manifesto</h2>
-    <div class="manifesto-body">
-      <p class="emphatic">We believe understanding starts where the shortcut ends.</p>
-      <p>Every equation has a derivation. Every algorithm has a proof. Every line of code has a reason. We don't skip steps.</p>
-      <p>We work from first principles — not because it's faster, but because it's honest. A concept you can derive is a concept you own. One you memorised is one you're borrowing.</p>
-      <p>We write the math. Then we write the code. Then we publish both. The blog post is the explanation; the repo is the receipt.</p>
-      <p>We are polyglot by necessity. Some problems think in Python. Some think in Scala. Some think in Rust. We follow the problem, not the language.</p>
-      <p>We learn in public. The walkthroughs are real — written while figuring things out, not after. The rough edges stay in. The wrong turns are part of the map.</p>
-      <p>We go deep on things that are hard. Probability distributions, not prompts. Bellman equations, not bullet points. Structure-from-Motion, not summaries.</p>
-      <p class="emphatic">We are seriously curious.</p>
-      <p class="closing">This is thoughtsre.</p>
-    </div>
-    <a href="#links" class="read-more">↓ Read more</a>
-  </section>
+      </div>
+    </section>
 
-  <section><div class="divider"></div></section>
+    <section id="guides">
+      <h2 class="h2">Guides and writing</h2>
+      <ul class="tre-entries">
+        <li class="tre-entry">
+          <div class="tre-entry__side"><span class="tre-entry__kind">writing</span><time class="tre-entry__date" datetime="2026-12-19">2026-12-19</time></div>
+          <div>
+            <h3 class="tre-entry__title"><a href="https://blog.thoughtsre.com/p/thoughts-on-ai-at-the-end-of-2026">Thoughts on AI at the end of 2026&nbsp;↗</a></h3>
+            <p class="tre-entry__sub">Two reflections and three observations, from losing ownership of your own work to what AI means for science and governance.</p>
+          </div>
+        </li>
+        <li class="tre-entry">
+          <div class="tre-entry__side"><span class="tre-entry__kind">writing</span><time class="tre-entry__date" datetime="2026-11-15">2026-11-15</time></div>
+          <div>
+            <h3 class="tre-entry__title"><a href="https://blog.thoughtsre.com/p/learnings-from-hosting-my-own-llm">Learnings from hosting my own LLM&nbsp;↗</a></h3>
+            <p class="tre-entry__sub">What I didn't know before running a language model on my own Mac Studio, from model formats to memory and inference frameworks.</p>
+          </div>
+        </li>
+        <li class="tre-entry">
+          <div class="tre-entry__side"><span class="tre-entry__kind">guide</span><time class="tre-entry__date" datetime="2026-10-11">2026-10-11</time></div>
+          <div>
+            <h3 class="tre-entry__title"><a href="/resources/documentation-structure.html">Setting up a living documentation system</a></h3>
+            <p class="tre-entry__sub">A folder layout and a CLAUDE.md that keep a codebase's docs clear to both people and AI assistants.</p>
+          </div>
+        </li>
+        <li class="tre-entry">
+          <div class="tre-entry__side"><span class="tre-entry__kind">guide</span><time class="tre-entry__date" datetime="2026-09-17">2026-09-17</time></div>
+          <div>
+            <h3 class="tre-entry__title"><a href="/resources/communication-style.html">Communication style</a></h3>
+            <p class="tre-entry__sub">The prompt I use to get direct, readable writing from AI.</p>
+          </div>
+        </li>
+        <li class="tre-entry">
+          <div class="tre-entry__side"><span class="tre-entry__kind">writing</span><time class="tre-entry__date" datetime="2026-08-14">2026-08-14</time></div>
+          <div>
+            <h3 class="tre-entry__title"><a href="https://blog.thoughtsre.com/p/framing-the-enterprise-agentic-ai">Framing the enterprise agentic AI adoption challenge&nbsp;↗</a></h3>
+            <p class="tre-entry__sub">A two-by-two grid and five factors to help an organisation decide which agentic AI work to take on first.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-  <!-- LINKS -->
-  <section class="links fade-in" id="links">
-    <p class="section-label">Find the work</p>
-    <div class="links-grid">
-      <a href="https://thoughtsre.substack.com" target="_blank" rel="noopener">
-        Blog on Substack <span class="arrow">→</span>
-      </a>
-      <a href="https://github.com/thoughtsre" target="_blank" rel="noopener">
-        Code on GitHub <span class="arrow">→</span>
-      </a>
-      <a href="https://bsky.app/profile/thoughtsre.com" target="_blank" rel="noopener">
-        @thoughtsre.com on Bluesky <span class="arrow">→</span>
-      </a>
-    </div>
-  </section>
+    <section id="about" class="about tre-prose">
+      <h2 class="h2">About</h2>
+      <p>I'm Binghao Ng. I've led AI and engineering teams at DBS Bank, built an AI research team at Sentient.io, and was part-time CTO of an AI health startup. I have a PhD in Physics from Imperial College London.</p>
+      <h3 class="h3" id="manifesto">How I work</h3>
+      <ul>
+        <li>I understand something before I use it.</li>
+        <li>I publish the explanation and the code.</li>
+        <li>I choose the tool to fit the problem.</li>
+        <li>I leave the mistakes in.</li>
+      </ul>
+      <p class="small">Views and work here are my own and not those of any current or past employer.</p>
+    </section>
 
-  <footer>
+    <aside class="tre-enquiry" id="contact">
+      <div>
+        <span class="tre-kicker">contact</span>
+        <p>Questions about any of this? Email me.</p>
+      </div>
+      <a class="tre-btn tre-btn--quiet" href="mailto:hello@thoughtsre.com">email me</a>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer frame" id="links">
+    <a class="tre-wordmark tre-wordmark--sm" href="/">thoughtsre<span class="tre-cursor" aria-hidden="true"></span></a>
+    <nav class="site-nav" aria-label="Elsewhere">
+      <a href="https://github.com/thoughtsre">github ↗</a>
+      <a href="https://blog.thoughtsre.com">blog ↗</a>
+      <a href="https://bsky.app/profile/thoughtsre.com">bluesky ↗</a>
+    </nav>
   </footer>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-    const dropdown = document.querySelector('.dropdown');
-    if (dropdown) {
-      const toggle = dropdown.querySelector('.dropdown-toggle');
-      const close = () => {
-        dropdown.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      };
-      toggle.addEventListener('click', () => {
-        const open = dropdown.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(open));
-      });
-      document.addEventListener('click', (e) => {
-        if (!dropdown.contains(e.target)) close();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { close(); toggle.focus(); }
-      });
-    }
-  </script>
 
 </body>
 </html>

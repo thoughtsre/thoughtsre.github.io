@@ -35,3 +35,6 @@ body { margin: 0; }
   padding-top: var(--space-8);
   padding-bottom: var(--space-12);
 }
+
+/* Keep the contact button its own width when it drops under the text. */
+.tre-enquiry .tre-btn { justify-self: start; }
