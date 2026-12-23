@@ -69,7 +69,7 @@ main b, main strong { font-weight: 600; }
 
 pre {
   background: var(--paper-raised);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   margin: 0 0 var(--space-6);
   padding: var(--space-4);
   overflow-x: auto;

@@ -31,7 +31,7 @@
 
   /* ---------- diagram ---------- */
   .diagram { margin: var(--space-12) 0 var(--space-8); }
-  .phase { position: relative; border: var(--hairline) solid var(--ink); border-radius: var(--radius-sm); padding: var(--space-6) var(--space-4) var(--space-4); }
+  .phase { position: relative; border: var(--hairline) solid var(--ink); border-radius: var(--radius-md); padding: var(--space-6) var(--space-4) var(--space-4); }
   .plabel, .cycle .label { position: absolute; top: -9px; left: var(--space-3); max-width: calc(100% - 2 * var(--space-3)); padding: 0 var(--space-2); background: var(--paper); }
   .plabel { color: var(--ink); }
 
@@ -59,12 +59,12 @@
   .step .d { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 
   /* The delivery loop: one row that never wraps, with a return track under it. */
-  .cycle { position: relative; border: var(--hairline) solid var(--rule-strong); border-radius: var(--radius-sm); padding: var(--space-4) var(--space-3) var(--space-3); }
+  .cycle { position: relative; border: var(--hairline) solid var(--rule-strong); border-radius: var(--radius-md); padding: var(--space-4) var(--space-3) var(--space-3); }
   .scroll { overflow-x: auto; padding: 4px; }
   .loopwrap { width: max-content; margin: 0 auto; }
   .cycle .row { flex-wrap: nowrap; gap: 6px; }
   .cycle .step { min-width: 98px; padding: var(--space-2); }
-  .loopback { position: relative; height: 20px; margin: var(--space-3) 44px 0; border: var(--hairline) solid var(--accent); border-top: 0; }
+  .loopback { position: relative; height: 20px; margin: var(--space-3) 44px 0; border: var(--hairline) solid var(--accent); border-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); }
   .loopback::before {
     content: "";
     position: absolute;
@@ -101,7 +101,8 @@
   .up:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
   .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
-  .split > div { border: var(--hairline) solid var(--rule-strong); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); }
+  .split > div { background: var(--paper-raised); border-radius: var(--radius-md); padding: var(--space-4); }
+  .split code:not(pre code) { background: var(--paper); }
   .split .h { margin-bottom: var(--space-1); }
   .split p { margin: 0; font-size: 16px; line-height: 25px; }
   @media (max-width: 700px) { .split { grid-template-columns: minmax(0, 1fr); } }

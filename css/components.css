@@ -108,7 +108,7 @@ a.tre-tag:hover { color: var(--ink); border-color: var(--ink); }
   content: "";
   width: 8px;
   height: 8px;
-  border-radius: var(--radius-0);
+  border-radius: 50%;
   background: currentColor;
 }
 .tre-status--live { color: var(--olive); }
@@ -140,13 +140,12 @@ a.tre-tag:hover { color: var(--ink); border-color: var(--ink); }
 /* ---------- ProjectSpec ---------- */
 .tre-spec {
   background: var(--paper-raised);
-  border: var(--hairline) solid var(--rule-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   max-width: 520px;
 }
 .tre-spec__head {
   padding: var(--space-4);
-  border-bottom: var(--hairline) solid var(--rule-strong);
+  border-bottom: var(--hairline) solid var(--rule);
 }
 .tre-spec__title { font-size: 19px; line-height: 26px; font-weight: 600; margin: 0; }
 .tre-spec__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); margin-top: var(--space-2); }
@@ -168,7 +167,7 @@ a.tre-tag:hover { color: var(--ink); border-color: var(--ink); }
 /* ---------- Enquiry ---------- */
 .tre-enquiry {
   background: var(--paper-raised);
-  border-top: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--radius-md);
   padding: var(--space-6);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -183,7 +182,7 @@ a.tre-tag:hover { color: var(--ink); border-color: var(--ink); }
 /* ---------- Derivation ---------- */
 .tre-deriv {
   background: var(--paper-raised);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-6);
   margin: var(--space-6) 0;
   max-width: var(--wide);
@@ -221,12 +220,12 @@ a.tre-tag:hover { color: var(--ink); border-color: var(--ink); }
   background: var(--accent);
   color: var(--on-accent);
   padding: 1px 6px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   margin-right: var(--space-2);
 }
 
 /* ---------- CodeBlock ---------- */
-.tre-code { background: var(--paper-raised); border-radius: var(--radius-sm); max-width: var(--wide); overflow: hidden; }
+.tre-code { background: var(--paper-raised); border-radius: var(--radius-md); max-width: var(--wide); overflow: hidden; }
 .tre-code__head {
   display: flex;
   justify-content: space-between;
@@ -251,7 +250,7 @@ a.tre-tag:hover { color: var(--ink); border-color: var(--ink); }
   font-size: 0.85em;
   background: var(--paper-raised);
   padding: 1px 5px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
 }
 
 /* ---------- Note ---------- */
