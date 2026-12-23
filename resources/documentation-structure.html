@@ -3,330 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Setting Up a Living Documentation System</title>
+<title>Setting up a living documentation system · thoughtsre</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/guide.css">
 <style>
-  :root {
-    --bg: #f8f6f2;
-    --bg-alt: #f0ece4;
-    --text: #1a1a1a;
-    --text-dim: #4a5d6e;
-    --border: #d4cfc4;
-    --accent: #3d6b6e;
-    --accent-bg: #e6eeea;
-    --code-bg: #f0ece4;
-    --code-text: #5a8f8e;
-    --tag-bg: #e6eeea;
-    --pill: #3d6b6e;
-    --shadow: 0 1px 3px rgba(26,26,26,0.06);
-  }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Newsreader', Georgia, serif;
-    line-height: 1.6;
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    max-width: 1180px;
-    margin: 0 auto;
-    gap: 48px;
-  }
-  @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; }
-    nav.toc { position: static !important; max-height: none !important; }
-  }
-  nav.toc {
-    position: sticky;
-    top: 0;
-    align-self: start;
-    padding: 32px 16px 32px 24px;
-    max-height: 100vh;
-    overflow-y: auto;
-    font-size: 13.5px;
-    font-family: 'DM Mono', monospace;
-  }
-  nav.toc .back-links {
-    padding-bottom: 14px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-  }
-  nav.toc .back-link {
-    display: block;
-    color: var(--text-dim);
-    text-decoration: none;
-    font-size: 12.5px;
-    padding: 3px 0;
-  }
-  nav.toc .back-link:hover { color: var(--accent); }
-  nav.toc .toc-title {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 11px;
-    color: var(--text-dim);
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  nav.toc ul { list-style: none; padding: 0; margin: 0; }
-  nav.toc li { margin: 2px 0; }
-  nav.toc a {
-    display: block;
-    color: var(--text-dim);
-    text-decoration: none;
-    padding: 5px 10px;
-    border-radius: 6px;
-    border-left: 2px solid transparent;
-  }
-  nav.toc a:hover { background: var(--bg-alt); color: var(--text); }
-  nav.toc .sub { padding-left: 18px; font-size: 12.5px; }
-
-  main { padding: 48px 24px 96px 0; min-width: 0; }
-  header.hero {
-    padding-bottom: 28px;
-    margin-bottom: 40px;
-    border-bottom: 1px solid var(--border);
-  }
-  header.hero .kicker {
-    color: var(--accent);
-    font-family: 'DM Mono', monospace;
-    font-weight: 600;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 10px;
-  }
-  header.hero h1 {
-    font-size: 32px;
-    margin: 0 0 14px 0;
-    letter-spacing: -0.01em;
-  }
-  header.hero p.lede {
-    color: var(--text-dim);
-    font-size: 16px;
-    max-width: 68ch;
-    margin: 0;
-  }
-
-  h2 {
-    font-size: 22px;
-    margin-top: 56px;
-    margin-bottom: 14px;
-    padding-top: 8px;
-    scroll-margin-top: 16px;
-    letter-spacing: -0.01em;
-  }
-  h3 {
-    font-size: 16.5px;
-    margin-top: 30px;
-    margin-bottom: 10px;
-    scroll-margin-top: 16px;
-  }
-  h4 {
-    font-size: 14px;
-    margin-top: 20px;
-    margin-bottom: 8px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  p { margin: 0 0 14px 0; }
-  ul, ol { margin: 0 0 16px 0; padding-left: 22px; }
-  li { margin-bottom: 6px; }
-  a { color: var(--accent); }
-
-  code {
-    background: var(--code-bg);
-    color: var(--code-text);
-    padding: 1px 6px;
-    border-radius: 4px;
-    font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.88em;
-  }
-  pre {
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-    overflow-x: auto;
-    font-size: 13px;
-    line-height: 1.55;
-  }
-  pre code {
-    background: none;
-    color: inherit;
-    padding: 0;
-    font-size: 1em;
-  }
-
+/* ---------- boxes ---------- */
   .card {
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 22px;
-    margin-bottom: 18px;
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-sm);
+    padding: var(--space-6);
+    margin-bottom: var(--space-4);
+    scroll-margin-top: var(--space-4);
   }
-  .card h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
-  .card .path {
-    font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
-    color: var(--accent);
-    background: var(--accent-bg);
-    padding: 2px 9px;
-    border-radius: 6px;
-    font-weight: 600;
+  .card h3 { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .card > :last-child { margin-bottom: 0; }
+  .card .path { font-family: var(--font-mono); font-weight: 500; font-size: 17px; overflow-wrap: anywhere; }
+  .card .purpose { font-size: 16px; line-height: 25px; }
+  .card ul { font-size: 16px; line-height: 25px; }
+  .contains-label, th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
   }
-  .card p.purpose { color: var(--text-dim); font-size: 14px; margin-bottom: 12px; }
-  .card .contains-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-dim);
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
+  .contains-label::first-letter, th::first-letter { text-transform: lowercase; }
+  .contains-label { margin-bottom: var(--space-2); }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .grid-2 .card { margin: 0; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-    font-size: 14px;
+  .callout {
+    max-width: var(--measure);
+    background: var(--paper-raised);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4) var(--space-6);
+    margin: var(--space-6) 0;
+    font-size: 16px;
+    line-height: 25px;
   }
-  th, td {
-    text-align: left;
-    padding: 9px 12px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-  }
-  th { color: var(--text-dim); font-family: 'DM Mono', monospace; font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.03em; }
-  tr:last-child td { border-bottom: none; }
+  .callout code:not(pre code) { background: var(--paper); }
 
+  /* ---------- tables ---------- */
+  .table-scroll { overflow-x: auto; margin-bottom: var(--space-6); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+  .table-scroll--wide table { min-width: 640px; }
+  th, td { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-4) var(--space-2) 0; border-bottom: var(--hairline) solid var(--rule); }
+  th { border-bottom-color: var(--rule-strong); }
+
+  /* ---------- folder tree ---------- */
   .tree {
-    font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 13px;
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
+    line-height: 21px;
+    background: var(--paper-raised);
+    border-radius: var(--radius-sm);
+    padding: var(--space-4);
     white-space: pre;
     overflow-x: auto;
   }
-  .tree .comment { color: var(--text-dim); }
-  .tree .dir { color: var(--accent); font-weight: 600; }
-
-  .callout {
-    border-left: 3px solid var(--accent);
-    background: var(--accent-bg);
-    border-radius: 0 10px 10px 0;
-    padding: 14px 18px;
-    margin: 20px 0;
-    font-size: 14.5px;
-  }
-  .callout strong { color: var(--accent); }
+  .tree .comment { color: var(--code-comment); }
+  .tree .dir { font-weight: 600; }
 
   .checklist { list-style: none; padding-left: 0; }
-  .checklist li {
-    padding-left: 30px;
-    position: relative;
-    margin-bottom: 10px;
-  }
+  .checklist li { position: relative; padding-left: 30px; margin-bottom: var(--space-3); }
   .checklist li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 3px;
+    top: 6px;
     width: 16px;
     height: 16px;
-    border: 1.5px solid var(--text-dim);
-    border-radius: 4px;
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: var(--radius-sm);
   }
 
-  .pill {
-    display: inline-block;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: var(--tag-bg);
-    color: var(--pill);
-    margin-left: 8px;
-    vertical-align: middle;
-  }
-
-  footer {
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    color: var(--text-dim);
-    font-size: 13px;
-  }
-
-  .two-col-compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-  @media (max-width: 700px) { .two-col-compare { grid-template-columns: 1fr; } }
-  .compare-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-    font-size: 13.5px;
-  }
-  .compare-card h4 { margin-top: 0; color: var(--text); }
-
-  .adr-diagram { overflow-x: auto; margin: 24px 0; }
-  .adr-diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
-  .adr-diagram figcaption { color: var(--text-dim); font-size: 13.5px; margin-top: 8px; }
-  .adr-diagram text { font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12px; fill: var(--text); }
-  .adr-diagram .label { font-size: 10.5px; fill: var(--text-dim); }
-  .adr-diagram .box-title { font-size: 11px; fill: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
-  .adr-diagram .state { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
-  .adr-diagram .state-done { fill: var(--accent); stroke: var(--accent); stroke-width: 1.5; }
-  .adr-diagram .state-done-text { fill: var(--bg); font-weight: 600; }
-  .adr-diagram .state-end { fill: var(--bg-alt); stroke: var(--border); stroke-width: 1.5; }
-  .adr-diagram .state-end-text { fill: var(--text-dim); }
-  .adr-diagram .edge { stroke: var(--text-dim); stroke-width: 1.4; fill: none; }
-  .adr-diagram .arrowhead { fill: var(--text-dim); }
-  .adr-diagram .frame { fill: none; stroke: var(--border); stroke-width: 1.5; }
-  .adr-diagram .frame-dashed { fill: none; stroke: var(--text-dim); stroke-width: 1.2; stroke-dasharray: 5 4; }
-  .adr-diagram .docs-line { stroke: var(--accent); stroke-width: 2.5; fill: none; }
-  .adr-diagram .code-line { stroke: var(--text-dim); stroke-width: 2.5; fill: none; stroke-dasharray: 7 4; }
-  .adr-diagram .gap { fill: var(--accent-bg); }
-  .adr-diagram .marker-line { stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 3 3; }
-  .adr-diagram .band { fill: var(--accent-bg); stroke: var(--accent); stroke-width: 1.2; }
+  /* ---------- diagrams ---------- */
+  .adr-diagram { margin: var(--space-6) 0; }
+  .adr-diagram .scroll { overflow-x: auto; }
+  .adr-diagram svg { display: block; width: 100%; height: auto; min-width: 640px; }
+  .adr-diagram figcaption { max-width: var(--measure); margin-top: var(--space-3); font-size: 14px; line-height: 22px; font-style: italic; color: var(--ink-muted); }
+  .adr-diagram text { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); }
+  .adr-diagram .label, .adr-diagram .box-title { font-size: 11px; fill: var(--ink-muted); }
+  .adr-diagram .state { fill: var(--paper); stroke: var(--ink); }
+  .adr-diagram .state-done { fill: var(--accent); stroke: var(--accent); }
+  .adr-diagram .state-done-text { fill: var(--on-accent); font-weight: 600; }
+  .adr-diagram .state-end { fill: var(--paper-raised); stroke: var(--rule-strong); }
+  .adr-diagram .state-end-text { fill: var(--ink-muted); }
+  .adr-diagram .edge { stroke: var(--ink-muted); fill: none; }
+  .adr-diagram .arrowhead { fill: var(--ink-muted); }
+  .adr-diagram .frame-box { fill: none; stroke: var(--rule-strong); }
+  .adr-diagram .frame-dashed { fill: none; stroke: var(--rule-strong); stroke-dasharray: 5 4; }
+  .adr-diagram .docs-line { stroke: var(--accent); stroke-width: 2; fill: none; }
+  .adr-diagram .code-line { stroke: var(--ink); stroke-width: 2; fill: none; stroke-dasharray: 7 4; }
+  .adr-diagram .gap { fill: var(--paper-raised); }
+  .adr-diagram .marker-line { stroke: var(--rule-strong); stroke-dasharray: 3 3; }
+  .adr-diagram .band { fill: var(--paper-raised); stroke: var(--rule-strong); }
 </style>
 </head>
-<body>
-<div class="layout">
+<body class="tre">
 
-<nav class="toc">
-  <div class="back-links">
-    <a class="back-link" href="/">← thoughtsre</a>
-    <a class="back-link" href="./coding-loop.html">← Workflow guide</a>
-    <a class="back-link" href="./communication-style.html">Communication style →</a>
-  </div>
-  <div class="toc-title">Contents</div>
+<header class="site-header frame">
+  <a class="tre-wordmark" href="/">thoughtsre<span class="tre-cursor" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#work">work</a>
+    <a href="/#about">about</a>
+    <a href="https://blog.thoughtsre.com">blog ↗</a>
+    <a href="https://github.com/thoughtsre">github ↗</a>
+  </nav>
+</header>
+
+<div class="layout frame">
+
+<nav class="toc" aria-label="Contents">
+  <div class="toc-title">contents</div>
   <ul>
     <li><a href="#intro">Introduction</a></li>
-    <li><a href="#principles">Guiding Principles</a></li>
-    <li><a href="#tree">Recommended Folder Tree</a></li>
-    <li><a href="#folders">Folder-by-Folder Guide</a>
+    <li><a href="#principles">Guiding principles</a></li>
+    <li><a href="#tree">Recommended folder tree</a></li>
+    <li><a href="#folders">Folder-by-folder guide</a>
       <ul>
         <li class="sub"><a href="#philosophy">philosophy/</a></li>
         <li class="sub"><a href="#architecture">architecture/</a></li>
@@ -338,7 +141,7 @@
         <li class="sub"><a href="#ideas">ideas/</a></li>
       </ul>
     </li>
-    <li><a href="#adr-format">ADR Template</a>
+    <li><a href="#adr-format">ADR template</a>
       <ul>
         <li class="sub"><a href="#adr-lifecycle">Lifecycle</a></li>
         <li class="sub"><a href="#adr-template">Template</a></li>
@@ -346,20 +149,27 @@
     </li>
     <li><a href="#claude-md">Writing a CLAUDE.md</a>
       <ul>
-        <li class="sub"><a href="#claude-md-sections">Section-by-Section</a></li>
-        <li class="sub"><a href="#claude-md-style">Style Rules</a></li>
-        <li class="sub"><a href="#claude-md-template">Skeleton Template</a></li>
+        <li class="sub"><a href="#claude-md-sections">Section-by-section</a></li>
+        <li class="sub"><a href="#claude-md-style">Style rules</a></li>
+        <li class="sub"><a href="#claude-md-template">Skeleton template</a></li>
       </ul>
     </li>
-    <li><a href="#bootstrap">Bootstrap Checklist</a></li>
-    <li><a href="#upkeep">Keeping It Alive</a></li>
+    <li><a href="#bootstrap">Bootstrap checklist</a></li>
+    <li><a href="#upkeep">Keeping it alive</a></li>
   </ul>
+  <div class="more">
+    <div class="toc-title">other guides</div>
+    <ul>
+      <li><a href="./coding-loop.html">Coding loop →</a></li>
+      <li><a href="./communication-style.html">Communication style →</a></li>
+    </ul>
+  </div>
 </nav>
 
 <main>
   <header class="hero">
-    <div class="kicker">Documentation System Guide</div>
-    <h1>Setting Up a Living Documentation System</h1>
+    <span class="tre-kicker">documentation system guide</span>
+    <h1 class="display">Setting up a living documentation system</h1>
     <p class="lede">
       A generalized, project-agnostic guide to structuring a <code>docs/</code> folder and a root
       <code>CLAUDE.md</code> (or equivalent AI-assistant instruction file) so that a codebase stays
@@ -392,7 +202,7 @@
   </section>
 
   <section id="principles">
-    <h2>Guiding Principles</h2>
+    <h2>Guiding principles</h2>
     <div class="grid-2">
       <div class="card">
         <h3>Separate the "why" from the "how"</h3>
@@ -434,7 +244,7 @@
   </section>
 
   <section id="tree">
-    <h2>Recommended Folder Tree</h2>
+    <h2>Recommended folder tree</h2>
     <p>Start from this shape and drop what you don't need — a small project may only need
     <code>architecture/</code>, <code>decisions/</code>, and <code>setup/</code>.</p>
     <div class="tree"><span class="dir">docs/</span>
@@ -469,11 +279,11 @@
   </section>
 
   <section id="folders">
-    <h2>Folder-by-Folder Guide</h2>
+    <h2>Folder-by-folder guide</h2>
     <p>What belongs in each folder, what doesn't, and how to recognize when a doc is in the wrong place.</p>
 
     <div class="card" id="philosophy">
-      <h3><span class="path">docs/philosophy/</span><span class="pill">optional</span></h3>
+      <h3><span class="path">docs/philosophy/</span><span class="tre-tag">optional</span></h3>
       <p class="purpose">The worldview and design principles that motivate the architecture — the "why does this project exist and why does it look the way it does" layer, one level above any single decision.</p>
       <div class="contains-label">Contains</div>
       <ul>
@@ -584,7 +394,7 @@
   </section>
 
   <section id="adr-format">
-    <h2>ADR Template</h2>
+    <h2>ADR template</h2>
 
     <h3 id="adr-lifecycle">Lifecycle</h3>
     <p>
@@ -594,6 +404,7 @@
     </p>
 
     <figure class="adr-diagram">
+      <div class="scroll">
       <svg viewBox="0 0 800 290" role="img" aria-labelledby="adr-states-title">
         <title id="adr-states-title">ADR state machine. Proposed lives on the PR branch. Merging moves it to Accepted on main, and the last implementing PR moves it to Implemented. Proposed can also merge as Rejected. Accepted can become Withdrawn. Accepted and Implemented can become Superseded.</title>
         <defs>
@@ -602,23 +413,23 @@
           </marker>
         </defs>
 
-        <rect class="frame-dashed" x="10" y="30" width="160" height="130" rx="10"/>
+        <rect class="frame-dashed" x="10" y="30" width="160" height="130" rx="2"/>
         <text class="box-title" x="22" y="52">PR branch</text>
-        <rect class="frame" x="200" y="30" width="590" height="250" rx="10"/>
+        <rect class="frame-box" x="200" y="30" width="590" height="250" rx="2"/>
         <text class="box-title" x="212" y="52">main</text>
 
-        <rect class="state" x="35" y="80" width="110" height="40" rx="8"/>
+        <rect class="state" x="35" y="80" width="110" height="40" rx="2"/>
         <text x="90" y="104" text-anchor="middle">Proposed</text>
-        <rect class="state" x="330" y="80" width="120" height="40" rx="8"/>
+        <rect class="state" x="330" y="80" width="120" height="40" rx="2"/>
         <text x="390" y="104" text-anchor="middle">Accepted</text>
-        <rect class="state-done" x="600" y="80" width="150" height="40" rx="8"/>
+        <rect class="state-done" x="600" y="80" width="150" height="40" rx="2"/>
         <text class="state-done-text" x="675" y="104" text-anchor="middle">Implemented</text>
 
-        <rect class="state-end" x="210" y="220" width="100" height="40" rx="8"/>
+        <rect class="state-end" x="210" y="220" width="100" height="40" rx="2"/>
         <text class="state-end-text" x="260" y="244" text-anchor="middle">Rejected</text>
-        <rect class="state-end" x="330" y="220" width="120" height="40" rx="8"/>
+        <rect class="state-end" x="330" y="220" width="120" height="40" rx="2"/>
         <text class="state-end-text" x="390" y="244" text-anchor="middle">Withdrawn</text>
-        <rect class="state-end" x="540" y="220" width="140" height="40" rx="8"/>
+        <rect class="state-end" x="540" y="220" width="140" height="40" rx="2"/>
         <text class="state-end-text" x="610" y="244" text-anchor="middle">Superseded</text>
 
         <path class="edge" d="M145,100 H328" marker-end="url(#adr-arrow-1)"/>
@@ -637,9 +448,11 @@
         <path class="edge" d="M680,120 L650,218" marker-end="url(#adr-arrow-1)"/>
         <text class="label" x="587" y="174" text-anchor="middle">new ADR</text>
       </svg>
+      </div>
       <figcaption>States and transitions. Implemented is the only state where the code matches the ADR. Rejected, Withdrawn and Superseded are end states.</figcaption>
     </figure>
 
+    <div class="table-scroll table-scroll--wide">
     <table>
       <thead><tr><th>State</th><th>Where it lives</th><th>Docs on main</th><th>Bugs fileable?</th></tr></thead>
       <tbody>
@@ -651,8 +464,10 @@
         <tr><td><strong>Superseded by ADR-XXX</strong></td><td>main, kept as a record</td><td>Describe the replacement ADR's design.</td><td>Only if it reached Implemented, and only until the replacement is Implemented.</td></tr>
       </tbody>
     </table>
+    </div>
 
     <figure class="adr-diagram">
+      <div class="scroll">
       <svg viewBox="0 0 800 300" role="img" aria-labelledby="adr-gap-title">
         <title id="adr-gap-title">Docs lead, code follows. When the ADR PR merges, docs on main step up to the new design and the status is Accepted. Implementing PR 1 moves the code partway. Implementing PR 2 brings the code level with the docs and the status becomes Implemented. Bugs about ADR content are fileable only after that point.</title>
         <defs>
@@ -686,10 +501,11 @@
         <text x="560" y="224" text-anchor="middle">Impl PR #2 merges</text>
         <text class="label" x="560" y="239" text-anchor="middle">status: Implemented</text>
 
-        <rect class="band" x="560" y="252" width="220" height="40" rx="6"/>
+        <rect class="band" x="560" y="252" width="220" height="40" rx="2"/>
         <text class="label" x="670" y="268" text-anchor="middle">bugs about ADR content</text>
         <text class="label" x="670" y="283" text-anchor="middle">fileable from here</text>
       </svg>
+      </div>
       <figcaption>Docs move first, when the ADR PR merges. Code follows across one or more implementing PRs. The shaded gap is planned work, not a defect.</figcaption>
     </figure>
 
@@ -750,7 +566,8 @@ taken on, follow-up work created, anything that becomes easier or harder.</code>
       that the assistant doesn't need to re-derive the basics from source every time.
     </p>
 
-    <h3 id="claude-md-sections">Section-by-Section</h3>
+    <h3 id="claude-md-sections">Section-by-section</h3>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>Section</th><th>Purpose</th></tr></thead>
       <tbody>
@@ -766,6 +583,7 @@ taken on, follow-up work created, anything that becomes easier or harder.</code>
         <tr><td><strong>Deferred Decisions</strong></td><td>An explicit, honestly-maintained list of "we know this is unresolved." See below — this section matters more than it looks.</td></tr>
       </tbody>
     </table>
+    </div>
 
     <div class="callout">
       <strong>Why "Deferred Decisions" earns its place:</strong> an AI assistant without a source of
@@ -776,7 +594,7 @@ taken on, follow-up work created, anything that becomes easier or harder.</code>
       Update it every time something moves from deferred to designed.
     </div>
 
-    <h3 id="claude-md-style">Style Rules</h3>
+    <h3 id="claude-md-style">Style rules</h3>
     <ul>
       <li><strong>Index, don't inline.</strong> If you're pasting more than a paragraph of an existing doc's content into <code>CLAUDE.md</code>, link to the doc instead and summarize in one line.</li>
       <li><strong>State rules imperatively.</strong> "Always run commands from the primary working directory" reads and is followed more reliably than a paragraph explaining why worktrees can be confusing.</li>
@@ -786,7 +604,7 @@ taken on, follow-up work created, anything that becomes easier or harder.</code>
       <li><strong>Prefer plain prose over emoji and heavy formatting.</strong> This file gets parsed by an LLM at the start of every session — clarity and scanability matter more than visual flourish.</li>
     </ul>
 
-    <h3 id="claude-md-template">Skeleton Template</h3>
+    <h3 id="claude-md-template">Skeleton template</h3>
     <pre><code># CLAUDE.md
 
 Guidance for AI coding assistants working in this repository.
@@ -865,7 +683,7 @@ Explicitly unresolved areas — update as items move from deferred to designed:
   </section>
 
   <section id="bootstrap">
-    <h2>Bootstrap Checklist</h2>
+    <h2>Bootstrap checklist</h2>
     <p>Steps to stand this up from scratch in a new project.</p>
     <ol class="checklist">
       <li>Create <code>docs/architecture/</code>, <code>docs/decisions/</code>, and <code>docs/setup/</code> first — these three cover most projects' immediate needs. Add <code>design/</code>, <code>specs/</code>, <code>dev-process/</code>, <code>ideas/</code>, and <code>philosophy/</code> only once you have real content for them; an empty folder signals structure without substance.</li>
@@ -878,10 +696,10 @@ Explicitly unresolved areas — update as items move from deferred to designed:
   </section>
 
   <section id="upkeep">
-    <h2>Keeping It Alive</h2>
-    <div class="two-col-compare">
-      <div class="compare-card">
-        <h4>Do</h4>
+    <h2>Keeping it alive</h2>
+    <div class="tre-doavoid">
+      <div class="do">
+        <h4>do</h4>
         <ul>
           <li>Update <code>CLAUDE.md</code>'s documentation index in the same PR that adds a new ADR or architecture doc.</li>
           <li>Move an item out of "Deferred Decisions" the moment it's actually designed — don't let the list go stale in the optimistic direction either.</li>
@@ -890,8 +708,8 @@ Explicitly unresolved areas — update as items move from deferred to designed:
           <li>Update the status tag in <code>CLAUDE.md</code> whenever an ADR's status changes.</li>
         </ul>
       </div>
-      <div class="compare-card">
-        <h4>Avoid</h4>
+      <div class="avoid">
+        <h4>avoid</h4>
         <ul>
           <li>Editing a merged ADR's content after the fact — supersede it with a new one instead. Status, status history and implementation fields are the only exceptions.</li>
           <li>Filing bugs about an ADR's content before that ADR is <strong>Implemented</strong> — until then, the gap is unfinished work.</li>
@@ -903,11 +721,27 @@ Explicitly unresolved areas — update as items move from deferred to designed:
     </div>
   </section>
 
-  <footer>
+  <p class="colophon">
     Generated as a general-purpose template, derived from — and stripped of all specifics of — an
     existing project's documentation layout.
-  </footer>
+  </p>
+
+  <aside class="tre-enquiry">
+    <div>
+      <span class="tre-kicker">contact</span>
+      <p>Questions about any of this? Email me.</p>
+    </div>
+    <a class="tre-btn tre-btn--quiet" href="mailto:hello@thoughtsre.com">email me</a>
+  </aside>
 </main>
 </div>
+<footer class="site-footer frame">
+  <a class="tre-wordmark tre-wordmark--sm" href="/">thoughtsre<span class="tre-cursor" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Elsewhere">
+    <a href="https://github.com/thoughtsre">github ↗</a>
+    <a href="https://blog.thoughtsre.com">blog ↗</a>
+    <a href="https://bsky.app/profile/thoughtsre.com">bluesky ↗</a>
+  </nav>
+</footer>
 </body>
 </html>
