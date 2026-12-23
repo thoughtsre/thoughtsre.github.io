@@ -1,0 +1,37 @@
+/* Page frame shared by every page: reset, header, footer. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; }
+
+.frame { max-width: calc(var(--wide) + 2 * var(--space-6)); margin: 0 auto; padding: 0 var(--space-6); }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-8);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+.site-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 120ms;
+}
+.site-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-8);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-12);
+}

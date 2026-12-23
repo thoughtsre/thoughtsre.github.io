@@ -1,0 +1,85 @@
+/* Layout and text styles shared by the pages in resources/. */
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: var(--space-12);
+}
+main { min-width: 0; padding: var(--space-8) 0 var(--space-16); }
+
+/* ---------- sidebar ---------- */
+.toc {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: var(--space-8) var(--space-2) var(--space-8) 2px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.toc-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-2);
+}
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc .sub { padding-left: var(--space-4); }
+.toc a { display: block; padding: var(--space-1) 0; color: var(--ink-muted); text-decoration: none; transition: color 120ms; }
+.toc a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.toc .more { margin-top: var(--space-6); padding-top: var(--space-6); border-top: var(--hairline) solid var(--rule); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; max-height: none; padding-bottom: var(--space-6); border-bottom: var(--hairline) solid var(--rule); }
+}
+
+/* ---------- page title ---------- */
+.hero { padding-bottom: var(--space-8); border-bottom: var(--hairline) solid var(--rule); }
+.hero h1 { margin: var(--space-3) 0 var(--space-4); }
+.hero .lede { max-width: var(--measure); margin: 0; color: var(--ink-muted); }
+
+/* ---------- text ---------- */
+main h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  margin: var(--space-12) 0 var(--space-4);
+  scroll-margin-top: var(--space-4);
+}
+main h3 {
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 600;
+  margin: var(--space-8) 0 var(--space-3);
+  scroll-margin-top: var(--space-4);
+}
+main p, main ul, main ol { max-width: var(--measure); }
+main p { margin: 0 0 var(--space-4); }
+main ul, main ol { margin: 0 0 var(--space-4); padding-left: 22px; }
+main li { margin-bottom: var(--space-2); }
+main p a, main li a { color: var(--accent); text-underline-offset: 3px; }
+main b, main strong { font-weight: 600; }
+.tre code:not(pre code) { overflow-wrap: anywhere; }
+
+pre {
+  background: var(--paper-raised);
+  border-radius: var(--radius-sm);
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+}
+pre code { font: inherit; }
+
+/* ---------- end of page ---------- */
+.colophon { margin-top: var(--space-12); font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+main .tre-enquiry { margin-top: var(--space-8); }
+main .tre-enquiry p { margin: var(--space-1) 0 0; max-width: 56ch; }

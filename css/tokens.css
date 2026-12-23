@@ -1,0 +1,73 @@
+/* thoughtsre design tokens, copied from the design system's tokens.css.
+   Three changes for this site:
+   1. color-scheme is set, so form controls and scrollbars match the theme.
+   2. Dark values follow the device setting instead of a data-theme attribute.
+   3. .display is smaller on narrow screens. */
+:root {
+  color-scheme: light dark;
+  --paper: #f2efe8;
+  --paper-raised: #e8e4da;
+  --rule: #d9d3c7;
+  --rule-strong: #857e72;
+  --ink: #22201c;
+  --ink-muted: #5c564c;
+  --on-ink: #f2efe8;
+  --accent: #a6461c;
+  --on-accent: #f2efe8;
+  --olive: #4e6230;
+  --ochre: #7a5c12;
+  --highlight: #ecdcae;
+  --code-comment: #6b655b;
+  --focus: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171614;
+    --paper-raised: #201e1b;
+    --rule: #36332e;
+    --rule-strong: #6f695f;
+    --ink: #ebe6dc;
+    --ink-muted: #a59e92;
+    --on-ink: #171614;
+    --accent: #e38a5c;
+    --on-accent: #171614;
+    --olive: #a7b97c;
+    --ochre: #d3ae5e;
+    --highlight: #4a3b1c;
+    --code-comment: #8d867a;
+    --focus: var(--accent);
+  }
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-0: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --measure: 66ch;
+  --wide: 1040px;
+  --hairline: 1px;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.display { font-family: var(--font-sans); font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.02em; }
+.h1 { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.01em; }
+.h2 { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.005em; }
+.h3 { font-family: var(--font-sans); font-size: 19px; line-height: 26px; font-weight: 600; }
+.lede { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 17px; line-height: 28px; font-weight: 400; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; }
+.wordmark { font-family: var(--font-mono); font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; }
+.label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; }
+.meta { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }
+@media (max-width: 560px) {
+  .display { font-size: 34px; line-height: 40px; }
+}
