@@ -15,7 +15,9 @@ It is plain HTML and CSS. There is no build step. The only JavaScript is the lig
 | `css/site.css` | Page frame, header and footer, used by every page |
 | `css/guide.css` | Layout and text styles for the guides |
 | `js/theme.js` | The light and dark switch |
-| `favicon.svg`, `og.png` | Tab icon and social card (1200×630) |
+| `favicon.svg` | Tab icon, from the design system |
+| `apple-touch-icon.png` | Phone home-screen icon (180×180), from the design system |
+| `og.png` | Social card (1200×630) |
 | `CNAME` | Tells GitHub Pages to serve the site at thoughtsre.com |
 
 Pages open in light. Visitors can switch to dark, and the browser remembers it. Use the variables in `tokens.css` for every colour, so both themes keep working.
@@ -38,7 +40,8 @@ The look comes from the [thoughtsre design system](https://claude.ai/artifact/Qb
 
 1. **`tokens.css`:** copy the new values into `css/tokens.css`. Keep the two changes listed at the top of that file.
 2. **`components/bundle.css`:** replace `css/components.css` with it, then delete the `@import` line. Pages load the fonts with `<link>` instead.
-3. Check all four pages in light and dark, at desktop and phone widths.
+3. **Icon group:** copy `thoughtsre-favicon-light.svg` to `favicon.svg`. Resize `thoughtsre-icon-light.png` to 180×180 for `apple-touch-icon.png`.
+4. Check all four pages in light and dark, at desktop and phone widths.
 
 Don't edit `css/components.css` for this site alone. Put site styles in `css/site.css` or `css/guide.css`.
 
