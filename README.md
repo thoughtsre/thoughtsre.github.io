@@ -43,6 +43,8 @@ The look comes from the [thoughtsre design system](https://claude.ai/artifact/Qb
 3. **Icon group:** copy `thoughtsre-favicon-light.svg` to `favicon.svg`. Resize `thoughtsre-icon-light.png` to 180×180 for `apple-touch-icon.png`.
 4. Check all four pages in light and dark, at desktop and phone widths.
 
+The footer uses brand icons from [Simple Icons](https://simpleicons.org). This is an exception to the design system, which writes names out.
+
 Don't edit `css/components.css` for this site alone. Put site styles in `css/site.css` or `css/guide.css`.
 
 ## DNS

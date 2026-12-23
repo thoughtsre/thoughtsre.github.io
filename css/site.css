@@ -30,12 +30,19 @@ body { margin: 0; }
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-8);
   padding-top: var(--space-8);
   padding-bottom: var(--space-12);
 }
+
+/* Brand icons, from Simple Icons. Each link is 44px square, so it is easy to tap.
+   The negative margin lines the outer icons up with the page edge. */
+.site-social { display: flex; margin: 0 calc(-1 * var(--space-3)); }
+.site-social a { padding: var(--space-3); color: var(--ink-muted); transition: color 120ms; }
+.site-social a:hover { color: var(--ink); }
+.site-social svg { display: block; width: 20px; height: 20px; fill: currentColor; }
 
 /* Keep the contact button its own width when it drops under the text. */
 .tre-enquiry .tre-btn { justify-self: start; }
