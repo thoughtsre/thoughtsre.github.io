@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>thoughtsre Claude Code workflows</title>
+<title>Let AI write the code while you keep the decisions</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,10 +15,8 @@
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/guide.css">
 <style>
-.repolink { margin: 0 0 var(--space-4); font-family: var(--font-mono); font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
-
   /* Small mono labels. */
-  .plabel, .cycle .label, .step .n, .split .h, .phasehead .tag, .up {
+  .plabel, .cycle .label, .step .you {
     font-family: var(--font-mono);
     font-size: 12px;
     line-height: 16px;
@@ -26,19 +24,16 @@
     letter-spacing: 0.04em;
     color: var(--ink-muted);
   }
-  /* First letter only, so MVP and PR keep their capitals. */
-  .plabel::first-letter, .cycle .label::first-letter, .step .n::first-letter, .split .h::first-letter { text-transform: lowercase; }
 
   /* ---------- diagram ---------- */
-  .diagram { margin: var(--space-12) 0 var(--space-8); }
+  .diagram { margin: var(--space-8) 0; }
   .phase { position: relative; border: var(--hairline) solid var(--ink); border-radius: var(--radius-md); padding: var(--space-6) var(--space-4) var(--space-4); }
   .plabel, .cycle .label { position: absolute; top: -9px; left: var(--space-3); max-width: calc(100% - 2 * var(--space-3)); padding: 0 var(--space-2); background: var(--paper); }
   .plabel { color: var(--ink); }
 
   .row { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--space-2); }
-  .row--before { margin-bottom: var(--space-6); }
-  .row--after { margin-top: var(--space-4); }
   .sep { display: flex; align-items: center; color: var(--ink-muted); }
+  .sep--or { font-size: 14px; line-height: 22px; }
   .flowdown { padding: var(--space-2) 0 var(--space-4); text-align: center; color: var(--ink-muted); font-size: 14px; line-height: 22px; }
 
   .step {
@@ -51,18 +46,16 @@
     border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--radius-sm);
     color: var(--ink);
-    text-decoration: none;
-    transition: border-color 120ms;
   }
-  .step:hover { border-color: var(--ink); }
   .step .t { font-size: 15px; line-height: 20px; font-weight: 600; }
   .step .d { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+  .step .you { color: var(--accent); }
 
   /* The delivery loop: one row that never wraps, with a return track under it. */
   .cycle { position: relative; border: var(--hairline) solid var(--rule-strong); border-radius: var(--radius-md); padding: var(--space-4) var(--space-3) var(--space-3); }
   .scroll { overflow-x: auto; padding: 4px; }
   .loopwrap { width: max-content; margin: 0 auto; }
-  .cycle .row { flex-wrap: nowrap; gap: 6px; }
+  .cycle .row { flex-wrap: nowrap; gap: 5px; }
   .cycle .step { min-width: 98px; padding: var(--space-2); }
   .loopback { position: relative; height: 20px; margin: var(--space-3) 44px 0; border: var(--hairline) solid var(--accent); border-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); }
   .loopback::before {
@@ -75,43 +68,17 @@
     border-bottom-color: var(--accent);
   }
   .loopcap { margin: var(--space-2) auto 0; text-align: center; font-size: 14px; line-height: 22px; color: var(--ink-muted); }
-  .outerloop { margin-top: var(--space-4); text-align: center; font-size: 14px; line-height: 22px; color: var(--ink-muted); }
 
-  /* On narrow screens the steps stack, so the arrows point down. */
+  /* On narrow screens the steps stack, so the arrows point down.
+     The caption still says that the loop repeats. */
   @media (max-width: 560px) {
     .phase { padding-top: var(--space-3); }
     .plabel { position: static; display: block; margin-bottom: var(--space-4); padding: 0; }
-    .phase > .row { flex-direction: column; align-items: center; }
-    .phase > .row .sep { transform: rotate(90deg); }
+    .phase .row { flex-direction: column; align-items: center; }
+    .phase .step { width: 200px; }
+    .sep:not(.sep--or) { transform: rotate(90deg); }
+    .loopback { display: none; }
   }
-
-  .note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-8); }
-  .note b { display: block; }
-  .note span { font-size: 16px; line-height: 25px; color: var(--ink-muted); }
-  @media (max-width: 700px) { .note { grid-template-columns: minmax(0, 1fr); } }
-
-  /* ---------- step details ---------- */
-  .phasehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); margin: var(--space-16) 0 var(--space-4); }
-  .phasehead h2 { margin: 0; }
-  section { padding: var(--space-6) 0 var(--space-4); border-top: var(--hairline) solid var(--rule); scroll-margin-top: var(--space-2); }
-  section h3 { margin: 0 0 var(--space-2); }
-  .badge { font-family: var(--font-mono); font-weight: 500; color: var(--ink-muted); margin-right: var(--space-2); }
-  .subtle { font-weight: 400; color: var(--ink-muted); }
-  .up { float: right; margin: 5px 0 0 var(--space-4); text-decoration: none; }
-  .up:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-
-  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
-  .split > div { background: var(--paper-raised); border-radius: var(--radius-md); padding: var(--space-4); }
-  .split code:not(pre code) { background: var(--paper); }
-  .split .h { margin-bottom: var(--space-1); }
-  .split p { margin: 0; font-size: 16px; line-height: 25px; }
-  @media (max-width: 700px) { .split { grid-template-columns: minmax(0, 1fr); } }
-
-  /* ---------- bug-fix sprint ---------- */
-  .optional { margin-top: var(--space-16); padding-top: var(--space-6); border-top: var(--hairline) solid var(--rule); }
-  summary { cursor: pointer; font-size: 19px; line-height: 26px; font-weight: 600; }
-  summary .tre-tag { margin-left: var(--space-2); }
-  .optnote { margin: var(--space-4) 0 var(--space-8); }
 </style>
 </head>
 <body class="tre">
@@ -131,341 +98,131 @@
 <nav class="toc" aria-label="Contents">
   <div class="toc-title">contents</div>
   <ul>
-    <li><a href="#configure">Configure</a></li>
-    <li><a href="#spec">Spec the MVP</a></li>
-    <li><a href="#breakdown">Break down into sub-issues</a></li>
-    <li><a href="#docs">Update docs (optional)</a></li>
-    <li><a href="#worktree">Create milestone worktree</a></li>
-    <li><a href="#plan">Implement loop</a>
-      <ul>
-        <li class="sub"><a href="#plan">Plan</a></li>
-        <li class="sub"><a href="#implement">Implement</a></li>
-        <li class="sub"><a href="#review">Review</a></li>
-        <li class="sub"><a href="#test">Test</a></li>
-        <li class="sub"><a href="#merge">Merge</a></li>
-        <li class="sub"><a href="#escalate">Escalate</a></li>
-      </ul>
-    </li>
-    <li><a href="#open-pr">Ship</a>
-      <ul>
-        <li class="sub"><a href="#open-pr">Open the PR</a></li>
-        <li class="sub"><a href="#uat">Manual UAT</a></li>
-        <li class="sub"><a href="#pr-review">PR review</a></li>
-        <li class="sub"><a href="#ship-bugs">Bug-fix sprint</a></li>
-      </ul>
-    </li>
+    <li><a href="#problem">The problem</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#work-types">Three kinds of work</a></li>
+    <li><a href="#decisions">Where I decide</a></li>
+    <li><a href="#failure">When something fails</a></li>
+    <li><a href="#why">Why it's built this way</a></li>
   </ul>
-  <div class="more">
-    <div class="toc-title">other guides</div>
-    <ul>
-      <li><a href="./documentation-structure.html">Documentation structure →</a></li>
-      <li><a href="./communication-style.html">Communication style →</a></li>
-    </ul>
-  </div>
 </nav>
 
 <main>
 
   <header class="hero" id="top">
-    <span class="tre-kicker">development workflow</span>
-    <h1 class="display">thoughtsre Claude Code workflows</h1>
-    <p class="repolink"><a class="tre-link" href="https://github.com/thoughtsre/thoughtsre-claudecode-workflow">thoughtsre/<wbr>thoughtsre-claudecode-workflow&nbsp;↗</a></p>
-    <p class="lede">Three phases from an MVP idea to the default branch, after a one-time setup — click any step to jump.</p>
+    <span class="tre-kicker">case study</span>
+    <h1 class="display">Let AI write the code while you keep the decisions</h1>
+    <p class="lede">How I take an idea to merged code with AI agents, and where I stay in charge.</p>
   </header>
 
-  <!-- ══ OVERVIEW DIAGRAM ══ -->
+  <h2 id="problem">The problem</h2>
+  <p>AI writes code quickly. It's easy to end up with a lot of code and lose track of what changed and why.</p>
+  <p>I wanted agents to do the building while I kept the decisions about what gets built and what gets merged.</p>
+
+  <h2 id="how">How it works</h2>
+  <p>Work goes through four stages. The steps marked "I decide" wait for me.</p>
+
   <div class="diagram">
 
     <div class="phase">
-      <span class="plabel">Setup · once</span>
+      <span class="plabel">decide what to build</span>
       <div class="row">
-        <a class="step" href="#configure"><span class="n">One time</span><span class="t">Configure</span><span class="d">set the repo profile</span></a>
+        <div class="step"><span class="you">I decide</span><span class="t">Write a spec</span><span class="d">for a new feature</span></div>
+        <span class="sep" aria-hidden="true">→</span>
+        <div class="step"><span class="you">I decide</span><span class="t">Split it up</span><span class="d">into small issues</span></div>
+        <span class="sep sep--or">or</span>
+        <div class="step"><span class="you">I decide</span><span class="t">Triage</span><span class="d">existing bugs and requests</span></div>
       </div>
     </div>
 
     <div class="flowdown">↓</div>
 
     <div class="phase">
-      <span class="plabel">Design · per MVP / phase</span>
-      <div class="row">
-        <a class="step" href="#spec"><span class="n">Design 1</span><span class="t">Spec the MVP</span><span class="d">one GitHub issue</span></a>
-        <span class="sep">→</span>
-        <a class="step" href="#breakdown"><span class="n">Design 2</span><span class="t">Break down</span><span class="d">into sub-issues</span></a>
-        <span class="sep">→</span>
-        <a class="step" href="#docs"><span class="n">Optional</span><span class="t">Update docs</span><span class="d">capture design upgrades / ADRs in main</span></a>
-      </div>
-    </div>
-
-    <div class="flowdown">↓</div>
-
-    <div class="phase">
-      <span class="plabel">Implement · deliver each sub-issue</span>
-
-      <div class="row row--before">
-        <a class="step" href="#worktree"><span class="n">Per milestone</span><span class="t">Create worktree</span><span class="d">manually, off main — before /feature-sprint</span></a>
-      </div>
-
+      <span class="plabel">deliver each issue</span>
       <div class="cycle">
-        <span class="label">Delivery loop</span>
+        <span class="label">delivery loop</span>
         <div class="scroll"><div class="loopwrap">
           <div class="row">
-            <a class="step" href="#plan"><span class="n">Step 1</span><span class="t">Plan</span><span class="d">draft ↔ approve</span></a>
-            <span class="sep">→</span>
-            <a class="step" href="#implement"><span class="n">Step 2</span><span class="t">Implement</span><span class="d">build to plan</span></a>
-            <span class="sep">→</span>
-            <a class="step" href="#review"><span class="n">Step 3</span><span class="t">Review</span><span class="d">code-review rubric</span></a>
-            <span class="sep">→</span>
-            <a class="step" href="#test"><span class="n">Step 4</span><span class="t">Test</span><span class="d">unit + full</span></a>
-            <span class="sep">→</span>
-            <a class="step" href="#merge"><span class="n">Step 5</span><span class="t">Merge</span><span class="d">deliver + close</span></a>
+            <div class="step"><span class="t">Plan</span><span class="d">draft, then approve</span></div>
+            <span class="sep" aria-hidden="true">→</span>
+            <div class="step"><span class="t">Implement</span><span class="d">build to the plan</span></div>
+            <span class="sep" aria-hidden="true">→</span>
+            <div class="step"><span class="t">Review</span><span class="d">check the change</span></div>
+            <span class="sep" aria-hidden="true">→</span>
+            <div class="step"><span class="t">Test</span><span class="d">run the tests</span></div>
+            <span class="sep" aria-hidden="true">→</span>
+            <div class="step"><span class="t">Merge</span><span class="d">into a shared branch</span></div>
           </div>
           <div class="loopback"></div>
         </div></div>
-        <div class="loopcap">repeats for every sub-issue — each merge unblocks the next</div>
-      </div>
-
-      <div class="row row--after">
-        <a class="step" href="#escalate"><span class="n">On failure</span><span class="t">Escalate</span><span class="d">1 pass, else strand</span></a>
+        <div class="loopcap">repeats for every issue</div>
       </div>
     </div>
 
-    <div class="flowdown">↓ all sub-issues delivered · milestone review clean</div>
+    <div class="flowdown">↓</div>
 
     <div class="phase">
-      <span class="plabel">Ship · deliver the MVP to the default branch</span>
+      <span class="plabel">check the whole branch</span>
       <div class="row">
-        <a class="step" href="#open-pr"><span class="n">Ship 1</span><span class="t">Open the PR</span><span class="d">/pr skill</span></a>
-        <span class="sep">→</span>
-        <a class="step" href="#uat"><span class="n">Ship 2</span><span class="t">Manual UAT</span><span class="d">clear context, test</span></a>
-        <span class="sep">→</span>
-        <a class="step" href="#pr-review"><span class="n">Ship 3</span><span class="t">PR review</span><span class="d">/review, fix</span></a>
-        <span class="sep">→</span>
-        <a class="step" href="#ship-bugs"><span class="n">Optional</span><span class="t">Bug-fix sprint</span><span class="d">clear filed bugs</span></a>
+        <div class="step"><span class="t">Branch review</span><span class="d">four separate reviewers</span></div>
+        <span class="sep" aria-hidden="true">→</span>
+        <div class="step"><span class="t">Full test suite</span><span class="d">on the combined code</span></div>
       </div>
     </div>
 
-    <div class="outerloop">next MVP / phase — back to Design</div>
-  </div>
+    <div class="flowdown">↓</div>
 
-  <!-- ══ SPRINT NOTE ══ -->
-  <div class="note">
-    <div><b>Feature sprint</b><span><code>/feature-sprint &lt;specs#&gt;</code> — runs the Implement flow, delivering an already-broken-down milestone's sub-issues onto a milestone branch.</span></div>
-    <div><b>Bug sprint</b><span><code>/bug-fix-sprint</code> — bugs are already issues, so it skips Design and drops each straight into the Implement loop, squash-merging into the default branch.</span></div>
-  </div>
-
-  <!-- ══════ PHASE 1 · SETUP ══════ -->
-  <div class="phasehead"><h2>Setup</h2><span class="tag">once per repo</span></div>
-
-  <section id="configure">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3>Configure</h3>
-    <p class="lead">Teach the workflows about your project.</p>
-    <ul>
-      <li>Run <code>/init-workflows</code>. It fingerprints the repo and writes <code>.claude/project-profile.json</code> — test commands, infra, GitHub labels, docs, models.</li>
-      <li>The sprints <b>hard-fail</b> until this file exists — there are no silent defaults.</li>
-      <li>Commit the profile so your whole team shares one configuration.</li>
-    </ul>
-  </section>
-
-  <!-- ══════ PHASE 2 · DESIGN ══════ -->
-  <div class="phasehead"><h2>Design</h2><span class="tag">per MVP / phase</span></div>
-
-  <section id="spec">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">1</span> Spec the MVP</h3>
-    <p class="lead">Write the MVP or phase as a single GitHub <code>specs</code> issue.</p>
-    <ul>
-      <li>Capture the scope, deliverables, and acceptance criteria — this issue is the source of truth the whole phase is built from.</li>
-      <li>Use the <code>/think</code> skill to reason through scope, tradeoffs, and acceptance criteria with Claude before writing the issue — it's a read-only discussion mode, so nothing gets changed while you shape the spec.</li>
-      <li>Titled so the milestone is clear, e.g. <code>[MVP 1] …</code>.</li>
-    </ul>
-  </section>
-
-  <section id="breakdown">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">2</span> Break down into sub-issues</h3>
-    <p class="lead">Split the spec into small, dependency-ordered pieces.</p>
-    <ul>
-      <li>The <code>spec-breakdown</code> agent reads the specs issue and your design docs, then proposes granular sub-issues (each ~a single focused session).</li>
-      <li>It also <b>specifies the dependencies between issues</b> — which sub-issue is blocked by which — and, on your approval, records them on GitHub as <b>sub-issue links</b> and <b>blocked-by</b> relationships. Together these form the dependency graph the Implement phase schedules against.</li>
-      <li>Shallow trees are preferred, so more independent sub-issues can be delivered in parallel.</li>
-    </ul>
-  </section>
-
-  <section id="docs">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">3</span> Update docs <span class="subtle">— optional</span></h3>
-    <p class="lead">Capture any design upgrades or ADRs in main before implementation starts.</p>
-    <ul>
-      <li>Spec'ing and breaking down the MVP often surfaces decisions worth recording — new or revised architecture, conventions, or trade-offs.</li>
-      <li>Write these up and merge them into <code>main</code> <b>before</b> implementation begins, so every sub-issue — and the milestone worktree, cut fresh from <code>main</code> — starts from the same up-to-date source of truth.</li>
-      <li>See the <a href="documentation-structure.html">docs structure guide</a> for what belongs where — project guide, decision records, or user docs.</li>
-    </ul>
-  </section>
-
-  <!-- ══════ PHASE 3 · IMPLEMENT ══════ -->
-  <div class="phasehead"><h2>Implement</h2><span class="tag">several sub-issues in flight at once — merge is linear</span></div>
-
-  <section id="worktree">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3>Create the milestone worktree</h3>
-    <p class="lead">A one-time, manual step per milestone — before the delivery loop can start.</p>
-    <ul>
-      <li><code>/feature-sprint</code> never creates this worktree itself — it hard-requires running from inside one, on a non-default branch with a clean tree.</li>
-      <li>From the main repo checkout: <code>git worktree add ../repo-mvp1 -b mvp1 main</code> — creates a sibling checkout on a fresh <code>mvp1</code> branch off <code>main</code>.</li>
-      <li><code>cd</code> into it, then run <code>/feature-sprint &lt;specs#&gt;</code> from there — every sub-issue's per-issue worktree, and the final milestone branch, build on top of this one.</li>
-    </ul>
-  </section>
-
-  <section id="plan">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">1</span> Plan</h3>
-    <p class="lead">A planner and an architect negotiate an approved plan for the sub-issue.</p>
-    <ul>
-      <li>Planner drafts → architect approves or returns revisions, up to 6 rounds. Ambiguity is decided autonomously.</li>
-      <li>Grounded in your project guide and decision records; written to <code>.claude/plans/issue-N.md</code>.</li>
-    </ul>
-    <div class="split">
-      <div><div class="h">Feature</div><p>Names files and interfaces, and tests that prove the sub-issue's acceptance criteria.</p></div>
-      <div><div class="h">Bug</div><p>Finds the root cause and a regression test that fails before the fix, passes after.</p></div>
-    </div>
-  </section>
-
-  <section id="implement">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">2</span> Implement</h3>
-    <p class="lead">Build strictly to the plan — no redesign, no scope creep.</p>
-    <ul>
-      <li>Works on an isolated branch, cut fresh off the up-to-date base, and runs the unit suite to green before committing.</li>
-      <li>Never pushes, opens a PR, or merges — the workflow owns delivery.</li>
-    </ul>
-    <div class="split">
-      <div><div class="h">Feature</div><p>Runs from inside the milestone worktree you create beforehand (see <a href="#worktree">Create the milestone worktree</a>) — each sub-issue then gets its own per-issue worktree off the milestone HEAD, so several build in parallel.</p></div>
-      <div><div class="h">Bug</div><p>Branch <code>fix/N-…</code> off the freshly-pulled default branch. Strictly sequential — one bug at a time.</p></div>
-    </div>
-  </section>
-
-  <section id="review">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">3</span> Review</h3>
-    <p class="lead">The <code>/code-review</code> rubric, applied to the diff.</p>
-    <ul>
-      <li>Checks correctness, security, faithfulness to the design, and reuse/simplification.</li>
-      <li><b>HIGH + MEDIUM</b> findings block the merge and are fixed in up to 3 passes. <b>LOW</b> is reported, not blocking.</li>
-    </ul>
-  </section>
-
-  <section id="test">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">4</span> Test</h3>
-    <p class="lead">The authoritative gate before merge.</p>
-    <ul>
-      <li>The unit suite runs <b>always</b>. The full / integration suite runs when the change needs it <i>and</i> the profile enables infra.</li>
-      <li>Up to 3 fix-and-retest attempts before the sub-issue is handed to Escalate.</li>
-    </ul>
-  </section>
-
-  <section id="merge">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">5</span> Merge</h3>
-    <p class="lead">Deliver the change and close the issue — then the loop pulls the next one.</p>
-    <div class="split">
-      <div><div class="h">Feature</div><p>Serial merge (one writer) into the milestone branch, fast re-test, close the sub-issue — which instantly <b>unblocks its dependents</b>.</p></div>
-      <div><div class="h">Bug</div><p>Push, open a PR with <code>Fixes #N</code>, squash-merge into the default branch — the issue auto-closes. Sync the default branch for the next bug.</p></div>
-    </div>
-  </section>
-
-  <section id="escalate">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3>Escalate <span class="subtle">— fail-soft</span></h3>
-    <p class="lead">A failure never stops the run.</p>
-    <ul>
-      <li>Any failure at review, test, or merge gets <b>one</b> max-effort fixer pass — rebase a conflict, or fix the root cause — then re-enters at Test.</li>
-      <li>If it still fails, the sub-issue is <b>stranded</b> (a diagnosis comment + a best-effort label) and the sprint keeps delivering everything else.</li>
-      <li>Stranded work returns on the <b>next run</b>. <span class="subtle">(Feature: the stranded issue's dependent subtree waits with it.)</span></li>
-    </ul>
-  </section>
-
-  <!-- ══════ PHASE 4 · SHIP ══════ -->
-  <div class="phasehead"><h2>Ship</h2><span class="tag">human-driven — the one gate before the default branch</span></div>
-
-  <section id="open-pr">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">1</span> Open the PR</h3>
-    <p class="lead">Raise the milestone → default branch pull request.</p>
-    <ul>
-      <li>By now every sub-issue has merged and the sprint's automated whole-diff milestone review is clean — the milestone branch is <b>“ready.”</b></li>
-      <li>Run the <code>/pr</code> skill to open the PR; it links and auto-closes the related issues.</li>
-    </ul>
-  </section>
-
-  <section id="uat">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">2</span> Manual UAT</h3>
-    <p class="lead">Put on the user's hat and exercise the MVP end-to-end.</p>
-    <ul>
-      <li><b>Clear the context</b> first — start fresh so the review isn't coloured by the implementation session.</li>
-      <li>Run manual user-acceptance testing against the running app: walk the MVP's flows as a real user would and confirm the acceptance criteria hold.</li>
-    </ul>
-  </section>
-
-  <section id="pr-review">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">3</span> PR review</h3>
-    <p class="lead">A human-gated code review of the whole PR.</p>
-    <ul>
-      <li>Review the PR with the <code>/review</code> skill; fix any issues it surfaces before merging.</li>
-    </ul>
-  </section>
-
-  <section id="ship-bugs">
-    <a class="up" href="#top">↑ diagram</a>
-    <h3><span class="badge">4</span> Bug-fix sprint <span class="subtle">— optional</span></h3>
-    <p class="lead">Clear anything UAT or review turned up.</p>
-    <ul>
-      <li>If UAT or the PR review filed bugs as GitHub issues, run <code>/bug-fix-sprint</code> to deliver them through the Implement loop.</li>
-      <li>Once the PR is clean, merge it — the MVP is shipped, and it's back to <b>Design</b> for the next MVP / phase.</li>
-    </ul>
-  </section>
-
-  <!-- ══════ OPTIONAL · BUG-FIX SPRINT ══════ -->
-  <div class="optional">
-    <details class="opt" open>
-      <summary>The bug-fix sprint — a leaner variant <span class="tre-tag">optional</span></summary>
-      <div class="inner">
-        <p class="optnote">Bugs are already issues, so they skip <b>Design</b> and <b>Ship</b> entirely. <code>/bug-fix-sprint</code> selects open <code>bug</code> issues (ascending, skipping any with an open linked PR) and delivers them <b>one at a time</b> — the same delivery loop, but each is squash-merged straight into the default branch, which closes the issue and ships the fix. No milestone branch, no human PR gate.</p>
-
-        <div class="phase">
-          <span class="plabel">Bug-fix loop · per bug</span>
-
-          <div class="cycle">
-            <span class="label">Delivery loop</span>
-            <div class="scroll"><div class="loopwrap">
-              <div class="row">
-                <a class="step" href="#plan"><span class="n">Step 1</span><span class="t">Plan</span><span class="d">root cause</span></a>
-                <span class="sep">→</span>
-                <a class="step" href="#implement"><span class="n">Step 2</span><span class="t">Implement</span><span class="d">on fix/N branch</span></a>
-                <span class="sep">→</span>
-                <a class="step" href="#review"><span class="n">Step 3</span><span class="t">Review</span><span class="d">code-review rubric</span></a>
-                <span class="sep">→</span>
-                <a class="step" href="#test"><span class="n">Step 4</span><span class="t">Test</span><span class="d">unit + full</span></a>
-                <span class="sep">→</span>
-                <a class="step" href="#merge"><span class="n">Step 5</span><span class="t">Merge</span><span class="d">squash + close</span></a>
-              </div>
-              <div class="loopback"></div>
-            </div></div>
-            <div class="loopcap">repeats for each bug — sequential, one at a time</div>
-          </div>
-
-          <div class="row row--after">
-            <a class="step" href="#escalate"><span class="n">On failure</span><span class="t">Escalate</span><span class="d">1 pass, else strand</span></a>
-          </div>
-        </div>
+    <div class="phase">
+      <span class="plabel">ship</span>
+      <div class="row">
+        <div class="step"><span class="you">I decide</span><span class="t">Follow-ups</span><span class="d">choose which to file</span></div>
+        <span class="sep" aria-hidden="true">→</span>
+        <div class="step"><span class="you">I decide</span><span class="t">Pull request</span><span class="d">review it, then merge or not</span></div>
       </div>
-    </details>
+    </div>
   </div>
 
-  <p class="colophon">Two loops: sub-issues cycle through Implement until the milestone is ready; after Ship, it's back to Design for the next MVP / phase.</p>
+  <h3>Decide what to build</h3>
+  <p>New features start as a written spec, which is split into small issues. Existing bugs and requests are triaged first, to find duplicates, conflicts and anything that isn't ready to build.</p>
+
+  <h3>Delivery loop</h3>
+  <p>Each issue goes through plan, implement, review, test and merge. One agent drafts the plan and another has to approve it before any code is written. The merge goes into a shared branch, not the main one.</p>
+
+  <h3>Check the whole branch</h3>
+  <p>Separate reviewers look at the combined changes for correctness, architecture, reuse and security. Problems that belong to this work are fixed on the branch, and the rest are suggested to me as follow-up issues. Then the full test suite runs.</p>
+
+  <h3>Ship</h3>
+  <p>I review one pull request and decide whether to merge it.</p>
+
+  <h2 id="work-types">Three kinds of work</h2>
+  <ul>
+    <li><b>Features from a spec.</b> The issues are delivered in an order that respects which ones depend on others.</li>
+    <li><b>Open bugs.</b> They already exist as issues, so they go into the loop after triage.</li>
+    <li><b>A hand-picked list of issues.</b> An agent checks which ones are ready and suggests an order. I approve the list before work starts.</li>
+  </ul>
+  <p>All three use the same delivery loop and end in one pull request.</p>
+
+  <h2 id="decisions">Where I decide</h2>
+  <ul>
+    <li><b>The spec:</b> what the feature should do, and what counts as done.</li>
+    <li><b>The breakdown:</b> how the spec is split into issues, before they're created.</li>
+    <li><b>Triage changes:</b> which issues to merge, close or rewrite. Nothing changes until I approve it.</li>
+    <li><b>A hand-picked list:</b> which issues go ahead, and in what order.</li>
+    <li><b>Follow-up issues:</b> which of the reviewers' suggestions are worth filing.</li>
+    <li><b>The final merge:</b> whether the work goes into the main branch.</li>
+  </ul>
+  <p>Between those points, the agents work without asking me.</p>
+
+  <h2 id="failure">When something fails</h2>
+  <p>If an issue fails, an agent tries to fix it. If that doesn't work, the issue is set aside for me with a note on what went wrong. Anything that depends on it waits, and unrelated work continues.</p>
+  <p>If the shared branch or the test environment breaks, the run can stop, so later work isn't built on something broken.</p>
+
+  <h2 id="why">Why it's built this way</h2>
+  <ul>
+    <li><b>The whole branch gets its own review.</b> Changes that pass on their own can still conflict with or duplicate each other.</li>
+    <li><b>The plan is agreed first.</b> That catches a wrong approach before any code exists.</li>
+    <li><b>I'm asked at a few fixed points.</b> That keeps me on the decisions that matter.</li>
+  </ul>
 
   <aside class="tre-enquiry">
     <div>
