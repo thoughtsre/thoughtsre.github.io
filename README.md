@@ -9,7 +9,7 @@ It is plain HTML and CSS. There is no build step. The only JavaScript is the lig
 | Path | What it is |
 |---|---|
 | `index.html` | The homepage |
-| `resources/*.html` | The three guides |
+| `resources/*.html` | Two guides and the coding loop case study |
 | `css/tokens.css` | Colours, spacing and type sizes, from the design system |
 | `css/components.css` | Component styles, from the design system |
 | `css/site.css` | Page frame, header and footer, used by every page |
