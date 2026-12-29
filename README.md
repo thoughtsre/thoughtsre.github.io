@@ -2,7 +2,7 @@
 
 The source of [thoughtsre.com](https://thoughtsre.com): Binghao Ng's projects, guides and writing.
 
-It is plain HTML and CSS. There is no build step. The only JavaScript is the light and dark switch, and the buttons on the rho page.
+It is plain HTML and CSS. There is no build step. The only JavaScript is the light and dark switch, and the buttons and version number on the rho page.
 
 ## Files
 
@@ -17,7 +17,7 @@ It is plain HTML and CSS. There is no build step. The only JavaScript is the lig
 | `css/guide.css` | Layout and text styles for the guides |
 | `css/rho.css` | Layout for the rho page |
 | `js/theme.js` | The light and dark switch |
-| `js/rho.js` | The install, copy and play buttons on the rho page |
+| `js/rho.js` | The install, copy and play buttons on the rho page, and its version number, which comes from GitHub |
 | `favicon.svg` | Tab icon, from the design system |
 | `apple-touch-icon.png` | Phone home-screen icon (180×180), from the design system |
 | `og.png` | Social card (1200×630) |
