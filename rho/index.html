@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rho for Pi: run the Pi coding agent in a sandbox</title>
+  <meta name="description" content="rho starts the Pi coding agent in a Docker sandbox that can open one folder on your Mac, with the right skills for each project. Free and open source.">
+  <link rel="canonical" href="https://thoughtsre.com/rho/">
+  <meta property="og:title" content="rho for Pi: run the Pi coding agent in a sandbox">
+  <meta property="og:description" content="rho starts the Pi coding agent in a Docker sandbox that can open one folder on your Mac, with the right skills for each project. Free and open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thoughtsre.com/rho/">
+  <meta property="og:site_name" content="thoughtsre">
+  <meta property="og:image" content="https://thoughtsre.com/rho/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="rho for Pi. Run Pi in a sandbox, with the right skills for each project. thoughtsre">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@thoughtsreB">
+  <meta name="twitter:creator" content="@thoughtsreB">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/rho.css">
+  <script src="/js/rho.js" defer></script>
+</head>
+<body class="tre rho-page">
+<header class="site-header frame">
+<a class="tre-wordmark" href="/">thoughtsre<span class="tre-cursor" aria-hidden="true"></span></a>
+<nav class="site-nav" aria-label="Main">
+<a href="/#work">work</a>
+<a href="/#about">about</a>
+<a href="https://blog.thoughtsre.com">blog ↗</a>
+<a href="https://github.com/thoughtsre">github ↗</a>
+</nav>
+</header>
+
+<main class="frame">
+
+<div class="opening">
+<div>
+<div class="name"><img src="/rho/icon.png" alt="" width="52" height="52"><span class="tre-kicker">rho for Pi · free and open source</span></div>
+<h1 class="display">Run Pi in a sandbox, with the right skills for each project.</h1>
+<p class="lede">rho starts the Pi coding agent in a Docker sandbox that can open one folder on your Mac. You then work in Pi as usual, in your own terminal.</p>
+</div>
+<section class="tre-spec" style="padding: 0" aria-label="About rho">
+<header class="tre-spec__head">
+<div class="tre-spec__meta" style="margin: 0"><span class="tre-spec__name">rho v0.1.0</span><span class="tre-status tre-status--live">live</span></div>
+</header>
+<dl>
+<div class="tre-spec__row tre-spec__row--people"><dt>for</dt><dd>Developers who use Pi on a Mac</dd></div>
+<div class="tre-spec__row tre-spec__row--people"><dt>helps with</dt><dd>Keeping Pi away from the rest of your files, and giving each project its own setup</dd></div>
+<div class="tre-spec__row tre-spec__row--people"><dt>you decide</dt><dd>Which folder, skills and models Pi gets</dd></div>
+<div class="tre-spec__row"><dt>stack</dt><dd>typescript · rust · docker sandboxes</dd></div>
+<div class="tre-spec__row"><dt>licence</dt><dd>MIT</dd></div>
+<div class="tre-spec__row"><dt>code</dt><dd><a href="https://github.com/thoughtsre/rho-for-pi">github.com/thoughtsre&nbsp;↗</a></dd></div>
+</dl>
+</section>
+</div>
+
+<div class="tre-code install">
+<div class="tre-code__head">
+<span class="nojs">Mac app</span><div class="tabs" hidden><button type="button" aria-pressed="true" data-args=" -s -- --app">Mac app</button><button type="button" aria-pressed="false" data-args="">command line</button></div>
+<button type="button" class="tre-btn" data-copy hidden>copy</button>
+</div>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/thoughtsre/rho-for-pi/main/install.sh | sh -s -- --app</code></pre>
+</div>
+<p class="small">Paste this into Terminal. <a class="text" href="#need">Check what you need first</a>, or <a class="text" href="https://github.com/thoughtsre/rho-for-pi/blob/main/install.sh">read the install script&nbsp;↗</a>.</p>
+
+<figure class="shot first">
+<div class="film">
+<video src="/rho/launch.mp4" poster="/rho/launch.webp" width="1180" height="700" controls muted playsinline preload="none" aria-label="Launch in Terminal is clicked in rho. Five steps finish: the folder is checked, the sandbox starts, skills and settings are copied, the model provider is allowed, and Pi opens in a terminal, where a question is typed. There is no sound."></video>
+<button type="button" class="play" hidden><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z" fill="currentColor"/></svg>Watch a launch, 12 seconds</button>
+</div>
+<figcaption>Figure 1. One click in rho, then Pi in a terminal. Staged with the real rho and Pi interfaces and example data; the waits are shortened. There is no sound.</figcaption>
+</figure>
+
+<section class="halves" style="align-items: center">
+<div class="words">
+<h2 class="h2">On its own, Pi can open anything you can</h2>
+<p>Pi runs with your permissions. Its tools and extensions can read your other projects, your SSH keys and any other file your account can. <a class="text" href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/security.md">Pi’s docs&nbsp;↗</a> suggest a container or sandbox for work you don’t trust or won’t watch.</p>
+<p>rho sets up that sandbox for each project. Inside it, Pi can open the folder you’re working in, and no other folder on your Mac.</p>
+</div>
+<figure>
+<div class="reach">
+<div>
+<span class="label">Pi on its own</span>
+<div class="scene">
+<div class="ring"><b>pi</b><ul><li>~/code/my-app</li><li>~/code/other-project</li><li>~/.ssh</li><li>~/.aws</li></ul></div>
+</div>
+</div>
+<div>
+<span class="label">Pi started by rho</span>
+<div class="scene">
+<div class="ring small"><b>pi</b><ul><li>~/code/my-app</li></ul></div>
+<ul class="outside"><li>~/code/other-project</li><li>~/.ssh</li><li>~/.aws</li></ul>
+</div>
+</div>
+</div>
+<figcaption>Figure 2. The circle is what Pi can open.</figcaption>
+</figure>
+</section>
+
+<section>
+<div class="words intro">
+<h2 class="h2">Each project gets its own skills</h2>
+<p>Keep your skills, extensions and agents in one library, grouped by kind of work. A profile picks from any of the groups, and a project gets copies of what its profile picked.</p>
+</div>
+<figure>
+<div class="flow">
+<div class="lib">
+<span class="label">library</span>
+<div class="set "><b>coding</b><ul><li>commit<span>skill</span></li><li>review<span>skill</span></li><li>planner<span>agent</span></li><li>pi-subagents<span>package</span></li></ul></div>
+<div class="set "><b>research</b><ul><li>web-search<span>extension</span></li><li>read-paper<span>skill</span></li><li>summarise<span>prompt</span></li></ul></div>
+</div>
+<div class="link"><span>picked by</span></div>
+<div>
+<span class="label">profiles</span>
+<div class="set "><b>coding</b><ul><li>commit<span>skill</span></li><li>review<span>skill</span></li><li>planner<span>agent</span></li><li>pi-subagents<span>package</span></li></ul></div>
+<div class="set "><b>research</b><ul><li>web-search<span>extension</span></li><li>read-paper<span>skill</span></li><li>commit<span>skill, from coding</span></li></ul></div>
+</div>
+<div class="link"><span>copied to</span></div>
+<div>
+<span class="label">projects</span>
+<div class="set proj"><b>my-app</b><ul><li>coding<span>profile</span></li><li>~/code/my-app<span>folder</span></li></ul></div>
+<div class="set proj"><b>reading-notes</b><ul><li>research<span>profile</span></li><li>~/notes/reading<span>folder</span></li></ul></div>
+</div>
+</div>
+<figcaption>Figure 3. An example. The research profile also picks a skill from the coding group.</figcaption>
+</figure>
+<div class="split more">
+<dl class="facts">
+<div><dt>Agents and workflows</dt><dd>They need the <code>pi-subagents</code> package, so pick it in the same profile.</dd></div>
+<div><dt>Models and Pi settings</dt><dd>A profile can also say which models its projects may use, and how much Pi thinks.</dd></div>
+<div><dt>Where the copies go</dt><dd>You choose for each one: only in the sandbox, or in the project’s <code>.pi</code> folder, where your repo can track it. Packages always go in the sandbox.</dd></div>
+<div><dt>Later changes</dt><dd>Changing your library or a profile doesn’t affect a project until you apply the profile again.</dd></div>
+</dl>
+<figure class="shot">
+<img src="/rho/profile.webp" alt="A profile called coding, with seven resources ticked: skills, agents, a workflow and a package. Beside them are the models and Pi settings for the profile." width="1180" height="700" loading="lazy">
+<figcaption>Figure 4. The coding profile in rho. The screenshots use example data.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="split">
+<div class="words">
+<h2 class="h2">Pi uses the models you choose</h2>
+<p>Connect an OpenAI-compatible server that you run, on this Mac or another machine. You can also use OpenAI’s API.</p>
+<p>If a provider needs an API key, Docker’s <code>sbx</code> tool keeps it. rho never sees the key, and it never enters the sandbox.</p>
+</div>
+<figure class="shot">
+<img src="/rho/models.webp" alt="The Models screen, with two models on a server called workstation and two from OpenAI’s API, which has an API key." width="1180" height="620" loading="lazy">
+<figcaption>Figure 5. Models from your own server and from OpenAI, in one place.</figcaption>
+</figure>
+</section>
+
+<section class="halves">
+<div>
+<h2 class="h2" style="margin-bottom: var(--space-4)">Set it up once, then launch</h2>
+<p>Use the Mac app or the command line. The steps are the same in both.</p>
+<dl class="facts" style="margin-top: var(--space-6)">
+<div><dt>Connect a model</dt><dd>Enter your server’s address, then pick the models that Pi can use.</dd></div>
+<div><dt>Choose a folder</dt><dd>It can be a Git repo or a plain folder. Add a profile now or later.</dd></div>
+<div><dt>Launch Pi</dt><dd>Pi runs in your terminal, as usual. You can also resume an earlier session.</dd></div>
+</dl>
+</div>
+<div>
+<div class="tre-code">
+<div class="tre-code__head"><span>the same steps in the terminal</span></div>
+<pre><code><span class="c"># connect a model, once</span>
+rho model add
+
+<span class="c"># make a folder a project, once</span>
+cd my-project
+rho init
+
+<span class="c"># start Pi in its sandbox</span>
+rho launch
+
+<span class="c"># pick up an earlier session</span>
+rho resume</code></pre>
+</div>
+<p class="after">The app and the command line share the same projects, library and models, so you can switch between them. <a class="text" href="https://github.com/thoughtsre/rho-for-pi/blob/main/docs/specs/cli.md">See all the commands&nbsp;↗</a></p>
+</div>
+</section>
+
+<section class="halves">
+<div>
+<h2 class="h2" style="margin-bottom: var(--space-6)">What the sandbox doesn’t protect</h2>
+<dl class="facts">
+<div><dt>The folder you work in</dt><dd>Pi can change anything there, including <code>.git</code>. If it changes a Git hook, the hook runs on your Mac the next time you use Git in that folder.</dd></div>
+<div><dt>Your network</dt><dd>The sandbox may reach more than your model server. That depends on your <code>sbx</code> policy.</dd></div>
+<div><dt>Your API spending</dt><dd>Code in the sandbox can’t read your API key, but it can call that provider and spend money.</dd></div>
+<div><dt>Old sessions</dt><dd>Sessions are stored in the sandbox, so deleting a sandbox deletes them.</dd></div>
+</dl>
+<p class="after"><a class="text" href="https://github.com/thoughtsre/rho-for-pi/blob/main/docs/architecture/system-overview.md#trust-boundary">Read about the trust boundary&nbsp;↗</a></p>
+</div>
+<div id="need">
+<h2 class="h2" style="margin-bottom: var(--space-6)">What you need</h2>
+<dl class="facts">
+<div><dt>A Mac with Apple silicon</dt><dd>macOS 14 or later. Linux isn’t supported yet.</dd></div>
+<div><dt>Docker Sandboxes</dt><dd><a class="text" href="https://docs.docker.com/sandboxes-cli/install/">Install <code>sbx</code>&nbsp;↗</a>, then sign in with <code>sbx login</code>. You don’t need Docker Desktop.</dd></div>
+<div><dt>A model</dt><dd>An OpenAI-compatible server, or an OpenAI API key.</dd></div>
+<div><dt>Git</dt><dd>rho uses it to keep a history of your library and projects.</dd></div>
+<div><dt>Node.js 26.15 or later</dt><dd>Only for the command line. The app has its own.</dd></div>
+</dl>
+</div>
+</section>
+
+<aside class="tre-enquiry">
+<div>
+<span class="tre-kicker">feedback</span>
+<p>Tried rho, or decided it isn’t for you? Tell me what you needed it to do. You can also <a class="text" href="https://github.com/thoughtsre/rho-for-pi/issues">open an issue on GitHub&nbsp;↗</a>.</p>
+</div>
+<a class="tre-btn tre-btn--quiet" href="mailto:hello@thoughtsre.com">email me</a>
+</aside>
+
+</main>
+
+<footer class="site-footer frame">
+    <a class="tre-wordmark tre-wordmark--sm" href="/">thoughtsre<span class="tre-cursor" aria-hidden="true"></span></a>
+    <nav class="site-social" aria-label="Elsewhere">
+      <a href="https://github.com/thoughtsre" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a href="https://blog.thoughtsre.com" aria-label="Blog on Substack" title="Blog on Substack"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
+      <a href="https://bsky.app/profile/thoughtsre.com" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a>
+      <a href="https://x.com/thoughtsreB" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    </nav>
+  </footer>
+</body>
+</html>
