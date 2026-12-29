@@ -166,7 +166,7 @@
 <p>Use the Mac app or the command line. The steps are the same in both.</p>
 <dl class="facts" style="margin-top: var(--space-6)">
 <div><dt>Connect a model</dt><dd>Enter your server’s address, then pick the models that Pi can use.</dd></div>
-<div><dt>Choose a folder</dt><dd>It can be a Git repo or a plain folder. Add a profile now or later.</dd></div>
+<div><dt>Choose a folder</dt><dd>It can be a Git repo or a plain folder. Add a profile now or later. If you only use OpenAI’s API, first create a profile that lists its models.</dd></div>
 <div><dt>Launch Pi</dt><dd>Pi runs in your terminal, as usual. You can also resume an earlier session.</dd></div>
 </dl>
 </div>
@@ -196,6 +196,7 @@ rho resume</code></pre>
 <dl class="facts">
 <div><dt>The folder you work in</dt><dd>Pi can change anything there, including <code>.git</code>. If it changes a Git hook, the hook runs on your Mac the next time you use Git in that folder.</dd></div>
 <div><dt>Your network</dt><dd>The sandbox may reach more than your model server. That depends on your <code>sbx</code> policy.</dd></div>
+<div><dt>Your code and prompts</dt><dd>Pi sends them to the model you choose. If you use OpenAI’s API, they go to OpenAI.</dd></div>
 <div><dt>Your API spending</dt><dd>Code in the sandbox can’t read your API key, but it can call that provider and spend money.</dd></div>
 <div><dt>Old sessions</dt><dd>Sessions are stored in the sandbox, so deleting a sandbox deletes them.</dd></div>
 </dl>
@@ -220,6 +221,7 @@ rho resume</code></pre>
 </div>
 <a class="tre-btn tre-btn--quiet" href="mailto:hello@thoughtsre.com">email me</a>
 </aside>
+<p class="small notice">rho is an independent project. It isn’t affiliated with or endorsed by the makers of Pi, Docker or OpenAI, and their names belong to their owners. rho is free under the <a class="text" href="https://github.com/thoughtsre/rho-for-pi/blob/main/LICENSE">MIT licence&nbsp;↗</a>, which means it comes without a warranty.</p>
 
 </main>
 
