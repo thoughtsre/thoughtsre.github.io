@@ -1,5 +1,6 @@
-// The rho page: choose an install command, copy it, and play the launch video.
-// These buttons are hidden in the HTML, so they never show when JavaScript is off.
+// The rho page: choose an install command, copy it, play the launch video, and
+// show the latest version. The buttons are hidden in the HTML, so they never show
+// when JavaScript is off.
 (function () {
   var install = document.querySelector('.install');
   var command = install.querySelector('code');
@@ -35,4 +36,14 @@
     film.focus();
     film.play().catch(function () {});
   });
+
+  // Without an answer from GitHub, the page just says "rho".
+  fetch('https://api.github.com/repos/thoughtsre/rho-for-pi/releases/latest')
+    .then(function (response) { return response.ok ? response.json() : {}; })
+    .then(function (release) {
+      if (/^v\d+\.\d+\.\d+$/.test(release.tag_name)) {
+        document.querySelector('[data-version]').textContent = 'rho ' + release.tag_name;
+      }
+    })
+    .catch(function () {});
 })();
